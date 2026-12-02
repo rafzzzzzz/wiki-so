@@ -1,0 +1,1228 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Simulador de BIOS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+@font-face { font-family: "VGA Texto"; src: url(data:font/woff;base64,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) format("woff"); }
+@font-face { font-family: "VGA Titulo"; src: url(data:font/woff;base64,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) format("woff"); }
+/* A bancada de reparação: monitor e torre à esquerda, ficha de reparação à direita. Por baixo, treinos curtos.
+   Cor: o azul, o amarelo e o vermelho do modo de texto VGA. Letra dos títulos: o próprio alfabeto VGA 8x16. */
+:root {
+  --bg: #E8EBF4; --surface: #FFFFFF; --surface-2: #DCE1EF; --fg: #14172F; --muted: #525978; --line: #C6CDE0; --ink: #0000AA; --on-ink: #FFFFFF;
+  --k-ver: #0B6B7C; --k-boot: #1F4FD8; --k-pecas: #2A732C; --k-seg: #7439BE; --k-sair: #875300; --k-cuidado: #BE1E2D;
+  --ok: #1A7F37; --ok-soft: #DDF3E3; --err: #BE1E2D; --err-soft: #FBE4E6; --mark: #FFF5C2;
+  --faixa: #0000AA; --faixa-fg: #FFFFFF; --faixa-h: #FFFF55; --faixa-lo: #AAB4FF;
+  --case: #D8D5CC; --case-hi: #EBE9E2; --case-lo: #B4B0A3; --case-ink: #3C3A33; --bezel: #C9C6BC; --vidro: #050508;
+  --f-title: "VGA Titulo", "VGA Texto", "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C0E1D; --surface: #151831; --surface-2: #1F2447; --fg: #E6E8F7; --muted: #9DA4CA; --line: #2D335C; --ink: #9BA7FF; --on-ink: #0B0D20;
+    --k-ver: #56CDE0; --k-boot: #8CADFF; --k-pecas: #7BD481; --k-seg: #C7A1FF; --k-sair: #F0BE66; --k-cuidado: #FF828C;
+    --ok: #5BCB7B; --ok-soft: #14301F; --err: #FF828C; --err-soft: #3B1A22; --mark: #39340F;
+    --faixa: #000080; --faixa-lo: #9AA5F5;
+    --case: #8F8C83; --case-hi: #A5A298; --case-lo: #6B685F; --case-ink: #14130F; --bezel: #7E7B72;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C0E1D; --surface: #151831; --surface-2: #1F2447; --fg: #E6E8F7; --muted: #9DA4CA; --line: #2D335C; --ink: #9BA7FF; --on-ink: #0B0D20;
+  --k-ver: #56CDE0; --k-boot: #8CADFF; --k-pecas: #7BD481; --k-seg: #C7A1FF; --k-sair: #F0BE66; --k-cuidado: #FF828C;
+  --ok: #5BCB7B; --ok-soft: #14301F; --err: #FF828C; --err-soft: #3B1A22; --mark: #39340F;
+  --faixa: #000080; --faixa-lo: #9AA5F5;
+  --case: #8F8C83; --case-hi: #A5A298; --case-lo: #6B685F; --case-ink: #14130F; --bezel: #7E7B72;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+*, *::before, *::after { font-variant-ligatures: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--f-title); font-weight: 400; margin: 0; line-height: 1; }
+h2 { font-size: 32px; color: var(--ink); }
+h3 { font-size: 1.1rem; font-weight: 700; line-height: 1.3; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--ink); text-underline-offset: 3px; }
+code { font-family: var(--f-mono); font-weight: 500; font-size: .9em; background: var(--surface-2); padding: .08em .34em; border-radius: 3px; overflow-wrap: anywhere; }
+kbd { font: 700 .8em/1.5 var(--f-mono); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 .42em; background: var(--surface); color: var(--fg); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--k-boot); outline-offset: 2px; }
+.muted { color: var(--muted); }
+.k-ver { color: var(--k-ver); } .k-boot { color: var(--k-boot); } .k-pecas { color: var(--k-pecas); } .k-seg { color: var(--k-seg); } .k-sair { color: var(--k-sair); } .k-cuidado { color: var(--k-cuidado); }
+b[class^="k-"] { font-weight: 700; }
+
+.btn { font: 600 14px/1.3 var(--f-body); padding: 7px 13px; border-radius: 5px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.btn:hover { border-color: var(--ink); color: var(--ink); }
+.btn.cheio { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+.btn.cheio:hover { filter: brightness(1.12); color: var(--on-ink); }
+.btn.leve { border-color: transparent; background: transparent; color: var(--muted); padding-inline: 8px; }
+.acts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+/* ---------- faixa do topo: a barra de título da BIOS ---------- */
+.faixa { background: var(--faixa); color: var(--faixa-fg); border-bottom: 6px double #FFFFFF; margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+.faixa-in { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 28px; padding-block: 16px 14px; }
+.faixa h1 { font-size: 48px; color: var(--faixa-h); }
+.faixa p { font-size: 16px; margin-top: 6px; }
+.toc { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.toc a { color: var(--faixa-fg); font-size: 14.5px; font-weight: 500; text-decoration: none; padding: 3px 0; border-bottom: 2px solid transparent; }
+.toc a:hover { border-color: var(--faixa-h); color: var(--faixa-h); }
+.faixa :focus-visible { outline-color: var(--faixa-h); }
+
+/* ---------- bancada ---------- */
+.bancada { display: grid; grid-template-columns: minmax(0, 1fr) 356px; gap: 24px; padding-block: 20px 8px; align-items: start; }
+.bancada > * { min-width: 0; }
+.posto { display: grid; gap: 12px; justify-items: center; }
+.posto > * { width: 100%; }
+.monitor { --w: max(300px, min(100%, calc((100vh - 330px) * 1.333 + 48px))); width: var(--w); background: linear-gradient(var(--case-hi), var(--case) 40%, var(--case-lo)); border-radius: 14px 14px 18px 18px; padding: 20px 22px 0; box-shadow: 0 2px 0 var(--case-lo), 0 14px 30px -18px rgba(0,0,0,.6); }
+.vidro { position: relative; aspect-ratio: 4 / 3; max-width: 100%; background: var(--vidro); border-radius: 10px / 12px; overflow: hidden; box-shadow: 0 0 0 5px #24231F, inset 0 0 40px rgba(0,0,0,.6); cursor: default; outline: none; }
+.vidro canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.vidro:focus-visible, .vidro:focus { box-shadow: 0 0 0 5px #24231F, 0 0 0 9px var(--k-boot); }
+.aviso { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); width: max-content; max-width: 92%; text-align: center; background: #FFFF55; color: #101010; font: 600 14px/1.35 var(--f-body); padding: 6px 14px; border-radius: 4px; pointer-events: none; }
+.aviso.meio { bottom: auto; top: 50%; transform: translate(-50%, -50%); }
+.queixo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 6px 10px; color: var(--case-ink); font: 700 12px var(--f-mono); letter-spacing: .06em; }
+.led { width: 9px; height: 9px; border-radius: 50%; background: #55534B; display: inline-block; }
+.led.on { background: #49E06F; box-shadow: 0 0 7px #49E06F; }
+
+.fala { max-width: 820px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; display: grid; gap: 4px; min-height: 82px; align-content: start; }
+.fala-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.fala-h b { font: 700 14.5px var(--f-mono); overflow-wrap: anywhere; }
+.fala-h .cat { font-size: 13px; font-weight: 700; }
+.fala-h .cat::before { content: "■"; margin-right: 5px; }
+.fala p { font-size: 15.5px; line-height: 1.45; }
+.fala .alerta { color: var(--k-cuidado); font-weight: 600; }
+.toca { display: none; gap: 8px; align-items: center; font-size: 14px; }
+.toca input { font: 500 16px var(--f-mono); padding: 5px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--fg); min-width: 0; width: 130px; }
+@media (pointer: coarse) { .toca:not([hidden]) { display: flex; } }
+
+.sob { max-width: 820px; display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; }
+.sob #bt-grande { margin-left: auto; }
+.so-grande { display: none; gap: 6px; }
+.posto.grande .so-grande { display: flex; }
+.interr { display: inline-flex; gap: 7px; align-items: center; font-size: 14px; color: var(--muted); cursor: pointer; }
+.interr input { accent-color: var(--ink); width: 16px; height: 16px; margin: 0; }
+.teclas { max-width: 820px; display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; }
+.teclas div { display: flex; gap: 4px; }
+.tecla { font: 700 13px/1 var(--f-mono); min-width: 38px; height: 36px; padding: 0 8px; border: 1px solid var(--case-lo); border-bottom-width: 4px; border-radius: 5px; background: var(--case-hi); color: var(--case-ink); cursor: pointer; touch-action: manipulation; }
+.tecla:hover { background: #FFFF9C; color: #111; }
+.tecla:active, .tecla.baixo { transform: translateY(2px); border-bottom-width: 2px; }
+
+.torre { max-width: 820px; background: linear-gradient(var(--case-hi), var(--case)); color: var(--case-ink); border: 1px solid var(--case-lo); border-radius: 8px; padding: 12px 14px; display: grid; gap: 12px; }
+.torre-l { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+.peca { font: 600 13.5px/1.25 var(--f-body); color: var(--case-ink); background: var(--bezel); border: 1px solid var(--case-lo); border-radius: 5px; padding: 8px 12px; text-align: left; cursor: pointer; display: grid; gap: 1px; min-width: 104px; }
+.peca small { font: 500 12.5px var(--f-body); }
+.peca small::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; background: #55534B; }
+.peca[aria-pressed="true"] small::before { background: #1FA347; }
+.peca.mau small::before { background: #C21F2E; }
+.peca:hover { border-color: var(--case-ink); }
+.liga { display: flex; gap: 8px; margin-left: auto; }
+.liga button { font: 700 14px var(--f-body); border-radius: 22px; padding: 8px 18px; border: 2px solid var(--case-lo); background: var(--case-hi); color: var(--case-ink); cursor: pointer; }
+.liga button:hover { border-color: var(--case-ink); }
+#bt-liga[data-chama="1"] { background: #FFFF55; color: #111; border-color: #111; }
+.dentro { display: grid; gap: 8px; border-top: 2px dashed var(--case-lo); padding-top: 12px; }
+.dentro p { font-size: 13.5px; }
+
+/* ---------- ficha de reparação ---------- */
+.lado { display: grid; gap: 16px; }
+.ficha { background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--ink); border-radius: 4px; padding: 14px 16px 16px; display: grid; gap: 12px; }
+.ficha-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font: 700 13px var(--f-mono); color: var(--muted); }
+.estrelas { color: var(--k-sair); letter-spacing: 1px; white-space: nowrap; }
+.pedido { font-size: 15.5px; border-left: 3px solid var(--line); padding-left: 10px; }
+.passos { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; counter-reset: p; }
+.passos > li { counter-increment: p; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 8px; font-size: 15px; line-height: 1.4; }
+.passos > li::before { content: counter(p); font: 700 12.5px/21px var(--f-mono); width: 22px; height: 22px; text-align: center; border: 1.5px solid var(--line); border-radius: 3px; color: var(--muted); }
+.passos > li.agora::before { border-color: var(--ink); color: var(--ink); }
+.passos > li.agora { font-weight: 500; }
+.passos > li.feito { color: var(--muted); }
+.passos > li.feito::before { content: "✓"; background: var(--ok); border-color: var(--ok); color: var(--surface); }
+.resp { display: grid; gap: 5px; }
+.resp span { display: flex; flex-wrap: wrap; gap: 6px; }
+.resp input { font: 500 15px var(--f-mono); padding: 5px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--fg); min-width: 0; flex: 1 1 110px; width: 110px; }
+.resp em { font-style: normal; font-size: 13.5px; }
+.caixa { border-radius: 4px; padding: 9px 12px; font-size: 14.5px; background: var(--surface-2); display: grid; gap: 4px; }
+.caixa.ok { background: var(--ok-soft); color: var(--fg); }
+.caixa.ok b { color: var(--ok); }
+.caixa ol { margin: 0; padding-left: 1.3em; display: grid; gap: 3px; }
+.lista { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.lista li + li { border-top: 1px solid var(--line); }
+.lista button { width: 100%; display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; text-align: left; font: 500 14.5px/1.35 var(--f-body); color: var(--fg); background: transparent; border: 0; padding: 6px 12px; cursor: pointer; }
+.lista button:hover { background: var(--surface-2); }
+.lista button[aria-current="true"] { background: var(--mark); font-weight: 700; }
+.lista button > i { font: 700 13px var(--f-mono); color: var(--muted); font-style: normal; }
+.lista button.ok > i { color: var(--ok); }
+.lista :focus-visible { outline-offset: -3px; }
+
+/* ---------- ecrã grande ---------- */
+.posto.grande { position: fixed; inset: 0; z-index: 60; background: #05060F; padding: max(10px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(10px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); gap: 8px; grid-template-rows: auto auto auto; align-content: center; overflow: auto; }
+.posto.grande .monitor { --w: max(280px, min(100%, calc((100vh - 168px) * 1.3333))); padding: 6px 6px 0; background: #1B1A18; border-radius: 10px; }
+.posto.grande .queixo, .posto.grande .teclas, .posto.grande .torre { display: none; }
+.posto.grande .monitor { padding-bottom: 6px; }
+.posto.grande .fala, .posto.grande .sob { max-width: min(100%, calc((100vh - 168px) * 1.3333)); }
+.posto.grande .sob { background: var(--surface); border-radius: 6px; padding: 4px 10px; }
+
+/* ---------- secções de treino ---------- */
+main section { border-top: 1px solid var(--line); padding-block: 36px; display: grid; gap: 18px; scroll-margin-top: 8px; }
+main section > * { min-width: 0; }
+.lede { max-width: 64ch; }
+.legenda { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 15px; }
+.pilha { display: grid; gap: 16px; }
+.legenda b::before { content: "■"; margin-right: 6px; }
+.duas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; align-items: start; }
+.duas > * { min-width: 0; }
+.mapa { position: relative; aspect-ratio: 4 / 3; max-width: 720px; width: 100%; background: #0000AA; }
+.mapa canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mapa button { position: absolute; background: transparent; border: 2px solid transparent; border-radius: 3px; cursor: pointer; padding: 0; }
+.mapa button:hover { border-color: #FFFF55; background: rgba(255,255,85,.14); }
+.mapa button.certo { border-color: #55FF55; background: rgba(85,255,85,.18); }
+.mapa button.errado { border-color: #FF5555; }
+.pergunta { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; display: grid; gap: 10px; align-content: start; }
+.pergunta .q { font-weight: 600; font-size: 17px; text-wrap: balance; }
+.pergunta .n { font: 700 13px var(--f-mono); color: var(--muted); }
+.fb { font-size: 15px; min-height: 1.5em; }
+.fb.sim { color: var(--ok); font-weight: 600; } .fb.nao { color: var(--err); font-weight: 600; }
+.grelha-t { display: flex; flex-wrap: wrap; gap: 7px; }
+.grelha-t .tecla { height: 46px; min-width: 56px; font-size: 15px; }
+.grelha-t .tecla.certo { background: #B7F0C4; color: #0A3818; border-color: #1A7F37; }
+.quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; align-items: start; }
+.ops { display: grid; gap: 6px; }
+.op { font: 500 15px/1.35 var(--f-body); text-align: left; padding: 8px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--fg); cursor: pointer; }
+.op:hover { border-color: var(--ink); }
+.op.certo { border-color: var(--ok); background: var(--ok-soft); font-weight: 600; }
+.op.errado { border-color: var(--err); background: var(--err-soft); }
+.msg { display: block; font: 16px/1.4 "VGA Texto", var(--f-mono); background: #000; color: #AAAAAA; padding: 9px 12px; overflow-wrap: anywhere; }
+.ordem { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ordem li { display: flex; gap: 10px; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); padding: 5px 6px 5px 12px; font-size: 15px; }
+.ordem li.certo { border-color: var(--ok); background: var(--ok-soft); }
+.ordem .acts { flex-wrap: nowrap; }
+.ordem .btn { padding: 4px 10px; }
+.tab { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+caption { text-align: left; font-weight: 700; padding: 10px 12px 4px; }
+th, td { text-align: left; padding: 6px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font-size: 13.5px; color: var(--muted); font-weight: 600; }
+td:first-child { font-weight: 600; }
+.nota { background: var(--mark); border-radius: 4px; padding: 10px 14px; font-size: 15px; max-width: 70ch; }
+.check { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.check label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.check input { accent-color: var(--ok); width: 18px; height: 18px; margin: 3px 0 0; flex: none; }
+dl.glo { margin: 0; display: grid; grid-template-columns: minmax(90px, max-content) minmax(0, 1fr); gap: 6px 14px; font-size: 15px; }
+dl.glo dt { font: 700 14px/1.6 var(--f-mono); }
+dl.glo dd { margin: 0; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 980px) {
+  .bancada { grid-template-columns: minmax(0, 1fr); }
+  .monitor { --w: 100%; }
+}
+@media (max-width: 560px) {
+  .faixa h1 { font-size: 32px; }
+  .monitor { padding: 12px 12px 0; }
+  .queixo { padding-block: 6px 7px; }
+  .liga { margin-left: 0; width: 100%; }
+  .liga button { flex: 1; }
+  .peca { flex: 1 1 130px; }
+}
+</style>
+
+<header class="faixa">
+  <div class="wrap faixa-in">
+    <div>
+      <h1>Simulador de BIOS</h1>
+      <p>Um PC de 2004 a fingir. Mexe em tudo, aqui nada se estraga.</p>
+    </div>
+    <nav class="toc" id="toc" aria-label="Partes da página"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="bancada" id="bancada">
+    <div class="posto" id="posto">
+      <div class="monitor">
+        <div class="vidro" id="ecra" tabindex="0" role="application" aria-label="Ecrã do PC. Com o foco aqui, o teu teclado controla o PC." aria-describedby="fala">
+          <canvas id="cv"></canvas>
+          <div class="aviso" id="aviso" hidden></div>
+        </div>
+        <div class="queixo"><span>BEIRA 17"</span><span><span id="q-est"></span> <i class="led" id="led"></i></span></div>
+      </div>
+      <div class="fala" id="fala" aria-live="polite">
+        <div class="fala-h"><b id="fa-en"></b><span class="cat" id="fa-cat"></span></div>
+        <p id="fa-pt"></p>
+        <label class="toca" id="toca" hidden>Sem teclado? <input id="toca-in" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="1" placeholder="escreve aqui"></label>
+      </div>
+      <div class="sob">
+        <label class="interr"><input type="checkbox" id="op-pt" checked> Ajuda em português</label>
+        <label class="interr"><input type="checkbox" id="op-som" checked> Som</label>
+        <span class="so-grande"><button class="btn" id="g-liga" type="button">Ligar</button><button class="btn" id="g-reset" type="button">Reset</button></span>
+        <button class="btn" id="bt-grande" type="button">Ecrã grande</button>
+      </div>
+      <div class="teclas" id="teclas" aria-label="Teclas do PC"></div>
+      <div class="torre">
+        <div class="torre-l">
+          <button class="peca" type="button" id="p-cd" aria-pressed="false">Leitor de CD<small></small></button>
+          <button class="peca" type="button" id="p-fd" aria-pressed="false">Disquete<small></small></button>
+          <button class="peca" type="button" id="p-usb" aria-pressed="false">Porta USB<small></small></button>
+          <button class="peca" type="button" id="p-caixa" aria-expanded="false" aria-controls="dentro">Caixa<small></small></button>
+          <div class="liga"><button type="button" id="bt-liga">Ligar</button><button type="button" id="bt-reset">Reset</button></div>
+        </div>
+        <div class="dentro" id="dentro" hidden>
+          <p>Desliga o PC antes de mexer lá dentro. Num PC a sério, tira também o cabo da tomada.</p>
+          <div class="torre-l">
+            <button class="peca" type="button" id="p-pilha" aria-pressed="true">Pilha CMOS<small></small></button>
+            <button class="peca" type="button" id="p-cabo" aria-pressed="true">Cabo do disco<small></small></button>
+            <button class="peca" type="button" id="p-fan" aria-pressed="true">Ventoinha do CPU<small></small></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="lado">
+      <div class="ficha" id="ficha"></div>
+      <ol class="lista" id="lista" aria-label="Missões"></ol>
+    </div>
+  </div>
+
+  <section id="ler" data-toc="Ler o ecrã">
+    <h2>Ler o ecrã</h2>
+    <p class="lede">Todos os ecrãs da BIOS têm as mesmas partes. Carrega na parte que responde à pergunta.</p>
+    <div class="duas">
+      <div class="mapa" id="mapa"><canvas id="cv-mapa" role="img" aria-label="Ecrã Standard CMOS Features"></canvas></div>
+      <div class="pilha">
+        <div class="pergunta" id="mapa-q"></div>
+        <div class="pergunta"><h3>As cores da ajuda em português</h3><ul class="legenda" id="legenda"></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="treino" data-toc="Teclas">
+    <h2>Treinar as teclas</h2>
+    <p class="lede">Na BIOS antiga não há rato. Escolhe a tecla certa para cada coisa.</p>
+    <div class="pergunta" id="treino-q"></div>
+  </section>
+
+  <section id="perguntas" data-toc="Perguntas">
+    <h2>Perguntas rápidas</h2>
+    <div class="quiz" id="quiz"></div>
+  </section>
+
+  <section id="real" data-toc="No teu PC">
+    <h2>No teu PC</h2>
+    <p class="nota">Nos PCs da escola a BIOS está bloqueada. A forma mais comum de o fazer é uma palavra-passe de supervisor, como na missão 10. No teu PC podes entrar e olhar. Se não sabes o que uma opção faz, sai com Esc sem guardar.</p>
+    <div class="duas">
+      <div class="tab"><table>
+        <caption>Teclas por marca</caption>
+        <thead><tr><th>Marca</th><th>Entrar na BIOS</th><th>Menu de arranque</th></tr></thead>
+        <tbody>
+          <tr><td>HP</td><td><kbd>Esc</kbd> e depois <kbd>F10</kbd></td><td><kbd>Esc</kbd> e depois <kbd>F9</kbd></td></tr>
+          <tr><td>Dell</td><td><kbd>F2</kbd></td><td><kbd>F12</kbd></td></tr>
+          <tr><td>Lenovo</td><td><kbd>F1</kbd> ou <kbd>F2</kbd></td><td><kbd>F12</kbd></td></tr>
+          <tr><td>ASUS</td><td><kbd>F2</kbd> ou <kbd>Del</kbd></td><td><kbd>F8</kbd> ou <kbd>Esc</kbd></td></tr>
+          <tr><td>Acer</td><td><kbd>F2</kbd></td><td><kbd>F12</kbd></td></tr>
+          <tr><td>MSI</td><td><kbd>Del</kbd></td><td><kbd>F11</kbd></td></tr>
+          <tr><td>Gigabyte</td><td><kbd>Del</kbd></td><td><kbd>F12</kbd></td></tr>
+        </tbody></table></div>
+      <div class="tab"><table>
+        <caption>Da BIOS antiga à UEFI</caption>
+        <thead><tr><th>Nesta BIOS</th><th>Numa UEFI</th></tr></thead>
+        <tbody>
+          <tr><td>First Boot Device</td><td>Boot, Boot Priority</td></tr>
+          <tr><td>Load Optimized Defaults</td><td>Load Setup Defaults ou Optimized Defaults</td></tr>
+          <tr><td>Set Supervisor Password</td><td>Administrator Password</td></tr>
+          <tr><td>PC Health Status</td><td>Hardware Monitor</td></tr>
+          <tr><td>Integrated Peripherals</td><td>Onboard Devices</td></tr>
+          <tr><td>Só teclado, em inglês</td><td>Rato, e às vezes português</td></tr>
+        </tbody></table></div>
+    </div>
+    <p class="lede">As teclas mudam com o modelo. Se nenhuma der, no Windows 11 abre <b>Definições</b>, <b>Sistema</b>, <b>Recuperação</b>, <b>Arranque avançado</b>, e depois <b>Resolução de problemas</b>, <b>Opções avançadas</b>, <b>Definições de Firmware UEFI</b>.</p>
+  </section>
+
+  <section id="fim" data-toc="Fim">
+    <h2>Consigo fazer isto?</h2>
+    <div class="duas">
+      <ul class="check" id="check">
+        <li><label><input type="checkbox" id="ck0"><span>Consigo entrar na BIOS a tempo.</span></label></li>
+        <li><label><input type="checkbox" id="ck1"><span>Consigo andar nos menus, mudar um valor e voltar atrás.</span></label></li>
+        <li><label><input type="checkbox" id="ck2"><span>Consigo ver o processador, a RAM, os discos e a temperatura.</span></label></li>
+        <li><label><input type="checkbox" id="ck3"><span>Consigo mudar a ordem de arranque e guardar com F10.</span></label></li>
+        <li><label><input type="checkbox" id="ck4"><span>Consigo explicar o que faz a pilha CMOS.</span></label></li>
+      </ul>
+      <dl class="glo">
+        <dt>BIOS</dt><dd>O primeiro programa que corre quando ligas o PC. Está gravado na placa-mãe.</dd>
+        <dt>UEFI</dt><dd>A BIOS dos PCs modernos.</dd>
+        <dt>POST</dt><dd>O teste às peças que a BIOS faz em cada arranque.</dd>
+        <dt>CMOS</dt><dd>A memória onde ficam as definições. A pilha mantém-na viva.</dd>
+        <dt>Boot</dt><dd>Arranque.</dd>
+        <dt>Boot device</dt><dd>O sítio onde o PC procura o sistema: disco, CD, pen ou rede.</dd>
+        <dt>Setup</dt><dd>Os ecrãs onde mudas as definições da BIOS.</dd>
+        <dt>Defaults</dt><dd>Os valores de fábrica.</dd>
+        <dt>IDE</dt><dd>A ligação dos discos antes do SATA.</dd>
+      </dl>
+    </div>
+    <p class="muted">«BeiraBIOS» é inventada para esta página. Nos PCs verdadeiros vais ler Award, AMI ou Phoenix, com menus quase iguais a estes.</p>
+  </section>
+</main>
+<script>
+var VGA_CHARS = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~°±²·áàâãäéèêëíìîïóòôõöúùûüçñÁÀÂÃÉÊÍÓÔÕÚÇºª«»─│┌┐└┘├┤┬┴┼═║╔╗╚╝╠╣╦╩╬╒╓╕╖╘╙╛╜╞╟╡╢╤╥╧╨╪╫░▒▓█▄▀▌▐■►◄▲▼↑↓→←↕•√";
+var VGA_B64 = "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";
+</script>
+<script>
+(function () {
+"use strict";
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in (attrs || {})) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function pad(n, w) { n = String(n); while (n.length < (w || 2)) n = "0" + n; return n; }
+function rep(c, n) { return n > 0 ? new Array(n + 1).join(c) : ""; }
+function dir(s, n) { s = String(s); return s + rep(" ", n - s.length); }
+var REDUZ = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+var LS = { get: function (k, d) { try { var v = localStorage.getItem("bios-sim." + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set: function (k, v) { try { localStorage.setItem("bios-sim." + k, JSON.stringify(v)); } catch (e) {} } };
+
+/* =====================================================================
+   1. ECRÃ DE TEXTO VGA (80 x 25, letras de 9 x 16)
+   ===================================================================== */
+var GL = {}, FALTAM = {};
+(function () {
+  var bin = atob(VGA_B64);
+  Array.from(VGA_CHARS).forEach(function (c, i) { var g = new Uint8Array(16); for (var y = 0; y < 16; y++) g[y] = bin.charCodeAt(i * 16 + y); GL[c] = g; });
+})();
+var K = 0, B = 1, G = 2, CY = 3, R = 4, W = 7, DK = 8, LG = 10, LC = 11, LR = 12, Y = 14, HI = 15;
+var PAL = [0x000000, 0x0000AA, 0x00AA00, 0x00AAAA, 0xAA0000, 0xAA00AA, 0xAA5500, 0xAAAAAA, 0x555555, 0x5555FF, 0x55FF55, 0x55FFFF, 0xFF5555, 0xFF55FF, 0xFFFF55, 0xFFFFFF]
+  .map(function (h) { return ((255 << 24) | ((h & 255) << 16) | (h & 0xff00) | (h >> 16)) >>> 0; });
+var piscaOn = true;
+function Tela(cv) {
+  this.cv = cv; this.ctx = cv.getContext("2d");
+  this.ch = new Array(2000); this.fg = new Uint8Array(2000); this.bg = new Uint8Array(2000); this.bl = new Uint8Array(2000);
+  this.p = document.createElement("canvas"); this.p.width = 720; this.p.height = 400; this.pc = this.p.getContext("2d");
+  this.g = document.createElement("canvas"); this.g.width = 2160; this.g.height = 1600; this.gc = this.g.getContext("2d");
+  this.img = this.pc.createImageData(720, 400); this.px = new Uint32Array(this.img.data.buffer);
+  this.cur = null; this.cls(K);
+}
+Tela.prototype = {
+  cls: function (bg) { for (var i = 0; i < 2000; i++) { this.ch[i] = " "; this.fg[i] = W; this.bg[i] = bg; this.bl[i] = 0; } this.cur = null; },
+  put: function (x, y, s, fg, bg, bl) {
+    var a = Array.from(String(s)); if (y < 0 || y > 24) return;
+    for (var i = 0; i < a.length; i++) { var X = x + i; if (X < 0 || X > 79) continue; var n = y * 80 + X; this.ch[n] = a[i]; if (!GL[a[i]]) FALTAM[a[i]] = 1; if (fg != null) this.fg[n] = fg; if (bg != null) this.bg[n] = bg; this.bl[n] = bl ? 1 : 0; }
+  },
+  meio: function (y, s, fg, bg, bl, x0, x1) { x0 = x0 || 0; x1 = x1 || 80; this.put(x0 + Math.floor((x1 - x0 - Array.from(s).length) / 2), y, s, fg, bg, bl); },
+  enche: function (x, y, w, h, c, fg, bg) { for (var j = 0; j < h; j++) this.put(x, y + j, rep(c, w), fg, bg); },
+  caixa: function (x, y, w, h, fg, bg) {
+    this.enche(x, y, w, h, " ", fg, bg);
+    this.put(x, y, "┌" + rep("─", w - 2) + "┐", fg, bg); this.put(x, y + h - 1, "└" + rep("─", w - 2) + "┘", fg, bg);
+    for (var j = 1; j < h - 1; j++) { this.put(x, y + j, "│", fg, bg); this.put(x + w - 1, y + j, "│", fg, bg); }
+    for (j = 1; j <= h; j++) for (var i = 0; i < w; i++) { if (j < h && i < w - 2) continue; var X = x + 2 + i, n = (y + j) * 80 + X; if (X < 80 && y + j < 25 && (j === h || X >= x + w)) { this.fg[n] = DK; this.bg[n] = K; } }
+  },
+  tam: function () { var d = window.devicePixelRatio || 1, w = Math.max(1, Math.round(this.cv.clientWidth * d)), h = Math.max(1, Math.round(this.cv.clientHeight * d)); if (this.cv.width !== w || this.cv.height !== h) { this.cv.width = w; this.cv.height = h; } },
+  temPisca: function () { return !!this.cur || this.bl.indexOf(1) >= 0; },
+  pinta: function () {
+    var px = this.px, i, x, y;
+    for (i = 0; i < 2000; i++) {
+      var c = this.ch[i], g = GL[c] || GL["?"], f = PAL[this.fg[i]], b = PAL[this.bg[i]], x0 = (i % 80) * 9, y0 = ((i / 80) | 0) * 16, gr = c >= "─" && c <= "▟";
+      if (this.bl[i] && !piscaOn) f = b;
+      for (y = 0; y < 16; y++) { var r = g[y], p = (y0 + y) * 720 + x0; for (x = 0; x < 8; x++) px[p + x] = r & (128 >> x) ? f : b; px[p + 8] = gr && r & 1 ? f : b; }
+    }
+    if (this.cur && piscaOn) { x0 = this.cur[0] * 9; y0 = this.cur[1] * 16; for (y = 13; y < 15; y++) for (x = 0; x < 8; x++) px[(y0 + y) * 720 + x0 + x] = PAL[W]; }
+    this.pc.putImageData(this.img, 0, 0);
+    this.gc.imageSmoothingEnabled = false; this.gc.drawImage(this.p, 0, 0, 2160, 1600);
+    this.tam(); this.ctx.imageSmoothingEnabled = true; this.ctx.imageSmoothingQuality = "high"; this.ctx.drawImage(this.g, 0, 0, this.cv.width, this.cv.height);
+  },
+  texto: function () { var o = []; for (var y = 0; y < 25; y++) o.push(this.ch.slice(y * 80, y * 80 + 80).join("").replace(/\s+$/, "")); return o.join("\n"); }
+};
+var T = new Tela($("#cv"));
+
+/* =====================================================================
+   2. O PC
+   ===================================================================== */
+var HWS = [
+  { ram: 512, disco: "ST340014A", mb: 40020, cil: 19158, cd: "SAMSUNG CD-ROM SC-152A" },
+  { ram: 256, disco: "ST340014A", mb: 40020, cil: 19158, cd: "LITEON CD-ROM LTN526S" },
+  { ram: 1024, disco: "ST380011A", mb: 80026, cil: 38309, cd: "SAMSUNG CD-ROM SC-152A" },
+  { ram: 512, disco: "ST3120022A", mb: 120034, cil: 57461, cd: "LITEON CD-ROM LTN526S" }
+];
+var ED = ["Disabled", "Enabled"], BD = ["Floppy", "Hard Disk", "CDROM", "USB-HDD", "Legacy LAN", "Disabled"], FDT = ["None", "360K, 5.25 in.", "1.2M, 5.25 in.", "720K, 3.5 in.", "1.44M, 3.5 in."];
+var manual = function (c) { return c.dsel !== "Manual"; };
+/* páginas: k=chave, l=texto, o=opções, d=valor de fábrica, fs=valor seguro, dim=apagado quando */
+var PAG = {
+  std: { t: "Standard CMOS Features", it: [
+    { k: "date", tp: "data", l: "Date (mm:dd:yy)" }, { k: "time", tp: "hora", l: "Time (hh:mm:ss)" }, {},
+    { k: "s0", tp: "sub", vai: "ide0", l: "IDE Primary Master", v: function (c) { return nomeIde(0, c); } },
+    { k: "s1", tp: "sub", vai: "ide1", l: "IDE Primary Slave", v: function (c) { return nomeIde(1, c); } },
+    { k: "s2", tp: "sub", vai: "ide2", l: "IDE Secondary Master", v: function (c) { return nomeIde(2, c); } },
+    { k: "s3", tp: "sub", vai: "ide3", l: "IDE Secondary Slave", v: function (c) { return nomeIde(3, c); } }, {},
+    { k: "fda", l: "Drive A", o: FDT, d: "1.44M, 3.5 in." }, { k: "fdb", l: "Drive B", o: FDT, d: "None" }, {},
+    { k: "video", l: "Video", o: ["EGA/VGA", "CGA 40", "CGA 80", "MONO"], d: "EGA/VGA" },
+    { k: "halt", l: "Halt On", o: ["All Errors", "No Errors", "All , But Keyboard"], d: "All , But Keyboard" }, {},
+    { tp: "info", l: "Base Memory", v: function () { return "640K"; } },
+    { tp: "info", l: "Extended Memory", v: function () { return (pc.hw.ram * 1024 - 1024) + "K"; } },
+    { tp: "info", l: "Total Memory", v: function () { return pc.hw.ram * 1024 + "K"; } } ] },
+  adv: { t: "Advanced BIOS Features", it: [
+    { k: "virus", l: "Virus Warning", o: ED, d: "Disabled", h: "Warns you if a program tries to write to the boot sector of the hard disk." },
+    { k: "cache", l: "CPU L1 & L2 Cache", o: ED, d: "Enabled" },
+    { k: "ht", l: "Hyper-Threading Technology", o: ED, d: "Enabled", fs: "Disabled" },
+    { k: "quick", l: "Quick Power On Self Test", o: ED, d: "Enabled", fs: "Disabled", h: "Skips some tests so the PC starts faster." },
+    { k: "b1", l: "First Boot Device", o: BD, d: "Floppy", h: "Select your boot device priority." },
+    { k: "b2", l: "Second Boot Device", o: BD, d: "Hard Disk", h: "Select your boot device priority." },
+    { k: "b3", l: "Third Boot Device", o: BD, d: "CDROM", h: "Select your boot device priority." },
+    { k: "bo", l: "Boot Other Device", o: ED, d: "Enabled" },
+    { k: "swap", l: "Swap Floppy Drive", o: ED, d: "Disabled" },
+    { k: "seek", l: "Boot Up Floppy Seek", o: ED, d: "Enabled" },
+    { k: "num", l: "Boot Up NumLock Status", o: ["Off", "On"], d: "On" },
+    { k: "typ", l: "Typematic Rate Setting", o: ED, d: "Disabled" },
+    { k: "sec", l: "Security Option", o: ["Setup", "System"], d: "Setup", h: "Choose when the password is required." },
+    { k: "apic", l: "APIC Mode", o: ED, d: "Enabled" },
+    { k: "logo", l: "Full Screen LOGO Show", o: ED, d: "Disabled" } ] },
+  chip: { t: "Advanced Chipset Features", it: [
+    { k: "dsel", l: "DRAM Timing Selectable", o: ["By SPD", "Manual"], d: "By SPD" },
+    { k: "cas", l: "CAS Latency Time", o: ["2", "2.5", "3"], d: "2.5", fs: "3", dim: manual },
+    { k: "tras", l: "Active to Precharge Delay", o: ["5", "6", "7", "8"], d: "8", dim: manual },
+    { k: "rcd", l: "DRAM RAS# to CAS# Delay", o: ["2", "3", "4"], d: "3", fs: "4", dim: manual },
+    { k: "rp", l: "DRAM RAS# Precharge", o: ["2", "3", "4"], d: "3", fs: "4", dim: manual },
+    { k: "mfreq", l: "Memory Frequency For", o: ["DDR266", "DDR333", "DDR400", "Auto"], d: "Auto", fs: "DDR266" }, {},
+    { k: "agp", l: "AGP Aperture Size (MB)", o: ["4", "8", "16", "32", "64", "128", "256"], d: "128", fs: "64" } ] },
+  per: { t: "Integrated Peripherals", it: [
+    { k: "idep", l: "On-Chip Primary PCI IDE", o: ED, d: "Enabled" },
+    { k: "ides", l: "On-Chip Secondary PCI IDE", o: ED, d: "Enabled" },
+    { k: "udma", l: "IDE Primary Master UDMA", o: ["Disabled", "Auto"], d: "Auto", fs: "Disabled" }, {},
+    { k: "usbc", l: "USB Controller", o: ED, d: "Enabled" },
+    { k: "usb2", l: "USB 2.0 Controller", o: ED, d: "Enabled", fs: "Disabled" },
+    { k: "usbk", l: "USB Keyboard Support", o: ED, d: "Enabled" },
+    { k: "ac97", l: "AC97 Audio", o: ["Auto", "Disabled"], d: "Auto" },
+    { k: "lan", l: "Onboard LAN Device", o: ED, d: "Enabled" },
+    { k: "lanrom", l: "Onboard LAN Boot ROM", o: ED, d: "Disabled" }, {},
+    { k: "fdc", l: "Onboard FDC Controller", o: ED, d: "Enabled" },
+    { k: "com", l: "Onboard Serial Port 1", o: ["Disabled", "3F8/IRQ4", "2F8/IRQ3"], d: "3F8/IRQ4" },
+    { k: "lpt", l: "Onboard Parallel Port", o: ["Disabled", "378/IRQ7", "278/IRQ5"], d: "378/IRQ7" },
+    { k: "vga1", l: "Init Display First", o: ["PCI Slot", "AGP"], d: "AGP" } ] },
+  pwr: { t: "Power Management Setup", it: [
+    { k: "acpi", l: "ACPI Function", o: ED, d: "Enabled" },
+    { k: "susp", l: "ACPI Suspend Type", o: ["S1(POS)", "S3(STR)"], d: "S1(POS)" },
+    { k: "pm", l: "Power Management", o: ["User Define", "Min Saving", "Max Saving"], d: "User Define" },
+    { k: "hddpd", l: "HDD Power Down", o: ["Disabled", "5 Min", "15 Min"], d: "Disabled" },
+    { k: "soft", l: "Soft-Off by PWR-BTTN", o: ["Instant-Off", "Delay 4 Sec"], d: "Instant-Off" },
+    { k: "wol", l: "Wake-Up by PCI Card", o: ED, d: "Disabled" },
+    { k: "alarm", l: "Power-On by Alarm", o: ED, d: "Disabled" },
+    { k: "pwf", l: "PWRON After PWR-Fail", o: ["Off", "On", "Former-Sts"], d: "Off" } ] },
+  pnp: { t: "PnP/PCI Configurations", it: [
+    { k: "rcfg", l: "Reset Configuration Data", o: ED, d: "Disabled" },
+    { k: "rby", l: "Resources Controlled By", o: ["Auto(ESCD)", "Manual"], d: "Auto(ESCD)" },
+    { k: "snoop", l: "PCI/VGA Palette Snoop", o: ED, d: "Disabled" },
+    { k: "irqusb", l: "Assign IRQ For USB", o: ED, d: "Enabled" } ] },
+  hea: { t: "PC Health Status", it: [
+    { k: "shut", l: "Shutdown Temperature", o: ["75°C/167°F", "80°C/176°F", "85°C/185°F", "90°C/194°F", "Disabled"], d: "90°C/194°F" }, {},
+    { tp: "info", l: "CPU Vcore", v: function () { return (1.52 + jit(0.01)).toFixed(2) + "V"; } },
+    { tp: "info", l: "+3.3V", v: function () { return (3.30 + jit(0.02)).toFixed(2) + "V"; } },
+    { tp: "info", l: "+5V", v: function () { return (5.02 + jit(0.02)).toFixed(2) + "V"; } },
+    { tp: "info", l: "+12V", v: function () { return (12.09 + jit(0.06)).toFixed(2) + "V"; } },
+    { tp: "info", l: "VBAT (V)", v: function () { return pc.pilha ? "3.04V" : "0.00V"; } },
+    { tp: "info", l: "Current System Temp", v: function () { return grau(33); } },
+    { tp: "info", l: "Current CPU Temperature", v: function () { return grau(Math.round(pc.temp)); } },
+    { tp: "info", l: "Current CPU FAN Speed", v: function () { return pc.fan ? pc.rpm + Math.round(jit(9)) + " RPM" : "0 RPM"; } },
+    { tp: "info", l: "Current SYS FAN Speed", v: function () { return 1890 + Math.round(jit(8)) + " RPM"; } } ] },
+  frq: { t: "Frequency/Voltage Control", it: [
+    { tp: "info", l: "CPU Clock Ratio", v: function () { return "14 X"; } },
+    { k: "pciclk", l: "Auto Detect PCI Clk", o: ED, d: "Enabled" },
+    { k: "spread", l: "Spread Spectrum", o: ED, d: "Disabled" },
+    { k: "host", l: "CPU Host Clock", o: ["200MHz", "205MHz", "210MHz", "220MHz", "233MHz", "240MHz"], d: "200MHz" },
+    { k: "cpuv", l: "CPU Voltage Regulator", o: ["Default", "+0.025V", "+0.050V", "+0.100V"], d: "Default" } ] }
+};
+["IDE Primary Master", "IDE Primary Slave", "IDE Secondary Master", "IDE Secondary Slave"].forEach(function (n, i) {
+  PAG["ide" + i] = { t: n, pai: "std", it: [
+    { k: "auto" + i, tp: "act", l: "IDE HDD Auto-Detection", v: function () { return "Press Enter"; }, n: i }, {},
+    { k: "ide" + i, l: n, o: ["None", "Auto", "Manual"], d: "Auto" },
+    { k: "acc" + i, l: "Access Mode", o: ["CHS", "LBA", "Large", "Auto"], d: "Auto" }, {},
+    { tp: "info", l: "Capacity", v: function (c) { return i === 0 && discoOK(c) ? pc.hw.mb + " MB" : "0 MB"; } }, {},
+    { tp: "info", l: "Cylinder", v: function (c) { return i === 0 && discoOK(c) ? String(pc.hw.cil) : "0"; } },
+    { tp: "info", l: "Head", v: function (c) { return i === 0 && discoOK(c) ? "16" : "0"; } },
+    { tp: "info", l: "Sector", v: function (c) { return i === 0 && discoOK(c) ? "255" : "0"; } } ] };
+});
+var OD = {}, FS = {}, STDK = {}, TODOS = {};
+Object.keys(PAG).forEach(function (p) { PAG[p].id = p; PAG[p].it.forEach(function (it) { if (it.k) TODOS[it.k] = it; if (it.o) { OD[it.k] = it.d; FS[it.k] = it.fs || it.d; if (p === "std" || /^ide/.test(p)) STDK[it.k] = 1; } }); });
+var MENU = [
+  { k: "std", l: "Standard CMOS Features", s: 1, d: "Time, Date, Hard Disk Type..." }, { k: "adv", l: "Advanced BIOS Features", s: 1, d: "Virus Protection, Boot Sequence..." },
+  { k: "chip", l: "Advanced Chipset Features", s: 1, d: "DRAM Timing, AGP..." }, { k: "per", l: "Integrated Peripherals", s: 1, d: "IDE, USB, Audio, LAN, Serial and Parallel Ports..." },
+  { k: "pwr", l: "Power Management Setup", s: 1, d: "Sleep Timer, Suspend Timer..." }, { k: "pnp", l: "PnP/PCI Configurations", s: 1, d: "IRQ Settings, PCI Slots..." },
+  { k: "hea", l: "PC Health Status", s: 1, d: "CPU Temperature, Fan Speed, Voltages..." },
+  { k: "frq", l: "Frequency/Voltage Control", s: 1, d: "CPU Clock, CPU Voltage..." }, { k: "fs", l: "Load Fail-Safe Defaults", d: "Load Fail-Safe Defaults" },
+  { k: "od", l: "Load Optimized Defaults", d: "Load Optimized Defaults" }, { k: "sup", l: "Set Supervisor Password", d: "Change/Set/Disable Password" },
+  { k: "usr", l: "Set User Password", d: "Change/Set/Disable Password" }, { k: "sav", l: "Save & Exit Setup", d: "Save Data to CMOS" }, { k: "exi", l: "Exit Without Saving", d: "Abandon all Data" }
+];
+
+/* ajuda em português: categoria|texto */
+var CATS = { ver: "Ver", boot: "Arranque", pecas: "Peças", seg: "Segurança", sair: "Guardar e sair", cuidado: "Cuidado" };
+var EX = {
+  std: "ver|Data, hora, discos e memória. É o primeiro sítio a confirmar num PC novo.", adv: "boot|Aqui estão a ordem de arranque e a opção de segurança.",
+  chip: "cuidado|Velocidades da memória. Um valor errado pode impedir o PC de arrancar.", per: "pecas|Liga e desliga o que vem na placa-mãe: USB, som, rede e discos.",
+  pwr: "pecas|O que o PC faz quando adormece, quando acorda e quando volta a luz.", pnp: "cuidado|Os recursos das placas PCI. Deixa em automático.",
+  hea: "ver|Temperaturas, ventoinhas e tensões em direto.", frq: "cuidado|Velocidade e tensão do processador. É aqui que se faz overclock.",
+  fs: "sair|Mete os valores mais lentos e seguros. Usa quando o PC está instável.", od: "sair|Mete os valores recomendados pelo fabricante.",
+  sup: "seg|A palavra-passe de quem manda. Quem a sabe entra e muda tudo.", usr: "seg|A palavra-passe do utilizador. Entra na BIOS, mas não muda nada.",
+  sav: "sair|Guarda as mudanças e reinicia. Faz o mesmo que F10.", exi: "sair|Sai e deita fora as mudanças. Faz o mesmo que Esc.",
+  date: "ver|A data. Com ← → escolhes mês, dia ou ano. Com + e − mudas. O mês vem primeiro.", time: "ver|A hora. Com ← → escolhes horas, minutos ou segundos. Com + e − mudas.",
+  s0: "pecas|O disco principal, no cabo IDE 1. Enter abre os pormenores.", s1: "pecas|O segundo lugar do cabo IDE 1. Enter abre os pormenores.",
+  s2: "pecas|O primeiro lugar do cabo IDE 2, onde está o leitor de CD.", s3: "pecas|O segundo lugar do cabo IDE 2.",
+  fda: "pecas|O tipo do leitor de disquetes. Sem leitor, escolhe None.", fdb: "pecas|Um segundo leitor de disquetes. Quase sempre None.",
+  video: "cuidado|O tipo de placa gráfica. Fica sempre em EGA/VGA.", halt: "boot|Que erros fazem o PC parar no arranque.",
+  virus: "seg|Avisa se um programa tentar escrever no setor de arranque do disco.", cache: "cuidado|A memória rápida do processador. Sem ela o PC fica lentíssimo.",
+  ht: "pecas|Faz um núcleo parecer dois ao sistema operativo.", quick: "boot|Teste rápido no arranque. Se o desligares, a memória é testada três vezes.",
+  b1: "boot|O primeiro sítio onde o PC procura o sistema operativo.", b2: "boot|O segundo sítio onde o PC procura.", b3: "boot|O terceiro sítio onde o PC procura.",
+  bo: "boot|Se os três falharem, o PC experimenta os outros dispositivos.", swap: "pecas|Troca os nomes A e B dos leitores de disquetes.",
+  seek: "boot|Testa o leitor de disquetes no arranque. É o barulho que ele faz.", num: "boot|Liga o NumLock quando o PC arranca.", typ: "pecas|A velocidade com que uma tecla se repete.",
+  sec: "seg|Setup pede a palavra-passe só para entrar na BIOS. System pede-a sempre que ligas o PC.", apic: "cuidado|Como as peças pedem atenção ao processador. Deixa ligado.",
+  logo: "boot|Mostra um logótipo em vez do texto do POST.", dsel: "cuidado|By SPD lê os tempos certos no próprio módulo de RAM.",
+  cas: "cuidado|Um tempo da RAM, em ciclos.", tras: "cuidado|Um tempo da RAM, em ciclos.", rcd: "cuidado|Um tempo da RAM, em ciclos.", rp: "cuidado|Um tempo da RAM, em ciclos.",
+  mfreq: "cuidado|A velocidade da RAM. Auto escolhe a certa.", agp: "cuidado|Quanta RAM a placa gráfica AGP pode usar.",
+  idep: "pecas|O conector IDE 1. Se o desligares, o disco desaparece.", ides: "pecas|O conector IDE 2. Se o desligares, o leitor de CD desaparece.", udma: "pecas|Transferências rápidas entre o disco e a memória.",
+  usbc: "pecas|As portas USB. Desligadas, nenhuma pen funciona.", usb2: "pecas|USB 2.0. Desligado, as portas ficam lentas.", usbk: "pecas|Deixa usar um teclado USB dentro da BIOS.",
+  ac97: "pecas|A placa de som integrada.", lan: "pecas|A placa de rede integrada.", lanrom: "boot|Deixa o PC arrancar pela rede.", fdc: "pecas|O controlador do leitor de disquetes.",
+  com: "pecas|A porta série, para ratos e modems antigos.", lpt: "pecas|A porta paralela, para impressoras antigas.", vga1: "pecas|Que placa gráfica mostra imagem primeiro.",
+  acpi: "pecas|Deixa o sistema operativo controlar a energia.", susp: "pecas|S1 é um sono leve. S3 desliga quase tudo menos a RAM.", pm: "pecas|Quem decide quando o PC poupa energia.",
+  hddpd: "pecas|Para o disco quando ninguém o usa.", soft: "pecas|Instant-Off desliga logo. Delay 4 Sec obriga a manter o botão 4 segundos.", wol: "pecas|Deixa uma placa PCI, como a de rede, acordar o PC.",
+  alarm: "pecas|Liga o PC sozinho a uma hora marcada.", pwf: "pecas|O que o PC faz quando a luz volta. Num servidor usa-se On.",
+  rcfg: "cuidado|Apaga a lista de recursos das placas e volta a criá-la no próximo arranque.", rby: "cuidado|Quem dá os IRQ às placas. Deixa em Auto.", snoop: "cuidado|Só para placas de vídeo muito antigas.", irqusb: "cuidado|Dá um IRQ às portas USB.",
+  shut: "cuidado|A temperatura a que o PC se desliga para não queimar o processador.",
+  pciclk: "cuidado|Desliga o sinal das ranhuras PCI vazias.", spread: "cuidado|Reduz interferências de rádio.", host: "cuidado|A velocidade base do processador. Subir isto é overclock.", cpuv: "cuidado|A tensão do processador. Se for alta demais, queima-o.",
+  auto: "pecas|Enter procura o disco e mete os valores certos.", ide: "pecas|Auto deteta o disco em cada arranque. None diz que não há nada aqui.", acc: "cuidado|Como o PC conta os setores do disco. Auto escolhe sozinho."
+};
+function ex(k) { return EX[k] || EX[String(k).replace(/\d$/, "")] || null; }
+var OPT = { Enabled: "ligado", Disabled: "desligado", None: "nenhum", "Hard Disk": "disco rígido", CDROM: "leitor de CD", Floppy: "disquete", "USB-HDD": "pen USB", "Legacy LAN": "rede" };
+
+var pc, modo = "off", run = 0, vel = 1, quer = null, pedido = null, S = null, papel = "";
+function jit(a) { return (Math.random() * 2 - 1) * a; }
+function grau(c) { return c + "°C/" + Math.round(c * 9 / 5 + 32) + "°F"; }
+function pcNovo(h) { return { on: false, hw: HWS[h || 0], cmos: clone(OD), pass: { s: "", u: "" }, off: 0, chk: false, cd: false, fd: false, usb: false, fan: true, cabo: true, pilha: true, temp: 45, rpm: 2590 }; }
+function agora() { return new Date(Date.now() + pc.off); }
+function poeRelogio(d) { pc.off = d.getTime() - Date.now(); }
+function dataCerta() { return agora().toDateString() === new Date().toDateString(); }
+function horaCerta() { return Math.abs(pc.off) < 5 * 60000; }
+function discoOK(c) { return pc.cabo && c.ide0 !== "None" && c.idep !== "Disabled"; }
+function cdOK(c) { return c.ide2 !== "None" && c.ides !== "Disabled"; }
+function nomeIde(i, c) { return i === 0 && discoOK(c) ? pc.hw.disco : i === 2 && cdOK(c) ? pc.hw.cd : "None"; }
+function mhz() { return parseInt(pc.cmos.host, 10); }
+function ghz() { return (mhz() * 14 / 1000).toFixed(2); }
+function esp(ms) { var t = run; return new Promise(function (ok) { setTimeout(function () { if (t === run) ok(); }, ms * vel); }); }
+function esperaTecla(filtro, ms) {
+  var t = run; return new Promise(function (ok) { var p = { f: filtro, ok: ok }; pedido = p; if (ms) setTimeout(function () { if (t === run && pedido === p) { pedido = null; ok(null); } }, ms * vel); });
+}
+var ac = null;
+function bip(f, ms) {
+  if (!$("#op-som").checked || vel < 1) return;
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); var o = ac.createOscillator(), g = ac.createGain(); o.type = "square"; o.frequency.value = f || 900; g.gain.value = 0.04; o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + (ms || 140) / 1000); } catch (e) {}
+}
+
+/* ---------- ligar, POST e arranque ---------- */
+function desliga(nome) { run++; pedido = null; pc.on = false; modo = "off"; S = null; T.cls(K); pinta(); ev(nome || "off"); }
+function liga() { pc.on = true; arranque(); }
+function cabecalho() {
+  T.cls(K);
+  T.put(1, 0, "▄█▄", LC); T.put(0, 1, "▄███▄", LC); T.put(7, 0, "BeiraBIOS v6.00, simulador para aulas", HI); T.put(7, 1, "Uma BIOS inventada, com menus como os verdadeiros", W);
+  T.put(0, 3, "TRC-865P ACPI BIOS Revision 1004", HI);
+  T.put(0, 22, "Press ", W); T.put(6, 22, "DEL", HI); T.put(9, 22, " to enter SETUP, ", W); T.put(26, 22, "F12", HI); T.put(29, 22, " for Boot Menu", W);
+  T.put(0, 23, "07/22/2004-I865-TRC865P-00", W);
+}
+function linhaCpu() { return "Main Processor : Intel Pentium(R) 4 " + ghz() + "GHz (" + mhz() + "x14.0)"; }
+function linhasIde() { return [["Primary Master  ", 0], ["Primary Slave   ", 1], ["Secondary Master", 2], ["Secondary Slave ", 3]].map(function (x) { return "  " + x[0] + " : " + nomeIde(x[1], pc.cmos); }); }
+function postCompleto() { cabecalho(); T.put(0, 5, linhaCpu()); T.put(0, 6, "Memory Testing : " + pc.hw.ram * 1024 + "K OK"); T.put(0, 8, "Detecting IDE drives ..."); linhasIde().forEach(function (l, i) { T.put(0, 10 + i, l); }); }
+function pausado() { run++; pedido = null; pc.on = true; modo = "pausa"; S = null; postCompleto(); T.cur = [44, 22]; pinta(); }
+async function arranque() {
+  run++; pedido = null; quer = null; S = null; papel = ""; modo = "negro"; T.cls(K); pinta(); ev("ligar");
+  await esp(800);
+  if (mhz() >= 233) { modo = "morto"; pinta(); ev("noimg"); return; }
+  modo = "post";
+  var logo = pc.cmos.logo === "Enabled", i, n;
+  if (logo) {
+    modo = "logo"; T.cls(K);
+    ["      ▄█▄", "    ▄█████▄      ▄█▄", "  ▄█████████▄  ▄█████▄", "▄█████████████████████▄"].forEach(function (l, j) { T.put(28, 8 + j, l, LC); });
+    T.meio(14, "B E I R A B I O S", HI); T.put(0, 24, "Press TAB to show POST screen, DEL to enter SETUP, F12 for Boot Menu", W); pinta();
+    var k = await esperaTecla(function (x) { return x === "Tab" || x === "Del" || x === "F12"; }, 4500);
+    if (k === "Del") quer = "setup"; if (k === "F12") quer = "menu";
+    modo = "post";
+    if (k !== "Tab") return depoisDoPost([]);
+  }
+  cabecalho(); if (quer) entrando(); pinta(); await esp(500);
+  T.put(0, 5, linhaCpu()); pinta(); await esp(400);
+  var tot = pc.hw.ram * 1024, voltas = pc.cmos.quick === "Enabled" ? 1 : 3, lento = pc.cmos.cache === "Disabled" ? 3 : 1;
+  for (n = 0; n < voltas; n++) for (i = 1; i <= 14; i++) { T.put(0, 6, dir("Memory Testing : " + Math.round(tot * i / 14) + "K", 40)); pinta(); await esp(90 * lento); }
+  T.put(0, 6, dir("Memory Testing : " + tot + "K OK", 40)); pinta(); await esp(300);
+  T.put(0, 8, "Detecting IDE drives ..."); pinta(); await esp(500);
+  var ls = linhasIde(); for (i = 0; i < 4; i++) { T.put(0, 10 + i, ls[i]); pinta(); await esp(380); }
+  var err = [];
+  if (pc.chk) err.push("CMOS checksum error - Defaults loaded");
+  if (pc.cmos.halt !== "No Errors" && pc.cmos.fda !== "None" && (pc.cmos.fda !== "1.44M, 3.5 in." || pc.cmos.fdc === "Disabled")) err.push("Floppy disk(s) fail (40)");
+  return depoisDoPost(err);
+}
+function entrando() { T.put(0, 22, dir(quer === "setup" ? "Entering SETUP ..." : "Entering Boot Menu ...", 60), HI); }
+async function depoisDoPost(err) {
+  if (err.length) {
+    bip(700, 300);
+    err.forEach(function (e, i) { T.put(0, 16 + i, e, HI); });
+    T.put(0, 22, dir("Press F1 to continue, DEL to enter SETUP", 60), HI);
+    modo = "erro"; pinta(); ev("erro");
+    if (quer !== "setup") { var k = await esperaTecla(function (x) { return x === "F1" || x === "Del"; }); quer = k === "Del" ? "setup" : null; }
+    if (pc.pilha) pc.chk = false;
+    modo = "post";
+  } else { bip(); if (!quer) await esp(1500); }
+  if (quer) { await esp(400); }
+  var temPass = pc.pass.s || pc.pass.u;
+  if (temPass && (quer === "setup" || pc.cmos.sec === "System")) {
+    var r = await pedeSenha();
+    if (!r) return;
+    papel = r;
+  }
+  if (quer === "setup") return entraSetup();
+  if (quer === "menu") return menuBoot();
+  return tabela();
+}
+async function pedeSenha() {
+  modo = "senha"; ev("pass-ask");
+  var ini = T.ch.slice(), tentativa, val;
+  for (tentativa = 1; tentativa <= 3; tentativa++) {
+    val = "";
+    for (;;) {
+      T.caixa(24, 10, 32, 3, HI, R); T.put(26, 11, "Enter Password: " + rep("*", val.length), HI, R); T.cur = [42 + val.length, 11]; pinta();
+      var k = await esperaTecla(function () { return true; });
+      if (k === "Enter") break;
+      if (k === "Backspace") val = val.slice(0, -1);
+      else if (k === "Esc") val = "";
+      else if (k.length === 1 && val.length < 8) val += k;
+    }
+    T.cur = null;
+    if (pc.pass.s && val === pc.pass.s) { ev(quer === "setup" ? "pass-ok-setup" : "pass-ok"); return "s"; }
+    if (pc.pass.u && val === pc.pass.u) { ev(quer === "setup" ? "pass-ok-setup" : "pass-ok"); return pc.pass.s ? "u" : "s"; }
+    T.caixa(20, 10, 40, 4, HI, R); T.meio(11, "Invalid Password !!!", HI, R); T.meio(12, "Press any key to continue...", HI, R); bip(300, 250); pinta(); ev("pass-mal");
+    await esperaTecla(function () { return true; });
+  }
+  T.cls(K); T.put(0, 0, "System halted! Turn the power off and try again.", HI); modo = "parado"; pinta(); ev("parado");
+  return null;
+}
+async function tabela() {
+  modo = "tabela"; T.cls(K);
+  var c = pc.cmos, d = discoOK(c) ? "LBA,ATA 100," + pc.hw.mb + "MB" : "None", l = [
+    ["CPU Type", "Intel Pentium 4", "Base Memory", "640K"], ["CPU Clock", ghz() + "GHz", "Extended Memory", pc.hw.ram * 1024 - 1024 + "K"],
+    ["Diskette Drive  A", c.fda, "Display Type", c.video], ["Diskette Drive  B", c.fdb, "Serial Port(s)", c.com === "Disabled" ? "None" : c.com.slice(0, 3)],
+    ["Pri. Master  Disk", d, "Parallel Port(s)", c.lpt === "Disabled" ? "None" : c.lpt.slice(0, 3)], ["Pri. Slave   Disk", "None", "DRAM Type", "DDR SDRAM"],
+    ["Sec. Master  Disk", cdOK(c) ? "CDROM,ATA 33" : "None", "Cache Memory", c.cache === "Enabled" ? "512K" : "None"], ["Sec. Slave   Disk", "None", "", ""]];
+  T.put(1, 0, "╔" + rep("═", 76) + "╗", HI); l.forEach(function (x, i) { T.put(1, 1 + i, "║", HI); T.put(78, 1 + i, "║", HI); T.put(3, 1 + i, dir(x[0], 18) + ": " + x[1], W); if (x[2]) T.put(45, 1 + i, dir(x[2], 17) + ": " + x[3], W); }); T.put(1, 9, "╚" + rep("═", 76) + "╝", HI);
+  T.put(1, 11, "Verifying DMI Pool Data ", W); pinta();
+  for (var i = 0; i < 8; i++) { await esp(130); T.put(25 + i, 11, "."); pinta(); }
+  await esp(500);
+  return bootar(ordemBoot());
+}
+function ordemBoot() { var c = pc.cmos, o = [c.b1, c.b2, c.b3].filter(function (x) { return x !== "Disabled"; }); if (c.bo === "Enabled") ["Hard Disk", "CDROM", "Floppy", "USB-HDD"].forEach(function (x) { if (o.indexOf(x) < 0) o.push(x); }); return o.filter(function (x, i) { return o.indexOf(x) === i; }); }
+async function bootar(lista) {
+  for (;;) {
+    modo = "boot"; var y = 13, i, c = pc.cmos; T.enche(0, 13, 80, 11, " ", W, K); pinta();
+    var repetir = false;
+    for (i = 0; i < lista.length && !repetir; i++) {
+      var d = lista[i];
+      if (d === "Floppy") {
+        if (c.fda === "None" || c.fdc === "Disabled" || !pc.fd) { await esp(250); continue; }
+        T.put(1, y, "Non-System disk or disk error", W); T.put(1, y + 1, "Replace and press any key when ready", W); T.cur = [38, y + 1]; modo = "fdfail"; pinta(); ev("boot:fdfail");
+        await esperaTecla(function () { return true; }); T.cur = null; repetir = true;
+      } else if (d === "Hard Disk") {
+        if (!discoOK(c)) { await esp(400); continue; }
+        await esp(400); modo = "os"; desenhaOS(); pinta(); ev("boot:hdd"); return;
+      } else if (d === "CDROM") {
+        if (!cdOK(c)) continue;
+        T.put(1, y, "Boot from CD :", W); pinta(); await esp(600);
+        if (!pc.cd) { y++; continue; }
+        T.put(1, y + 1, "Press any key to boot from CD.", HI); modo = "cdprompt"; pinta(); ev("cdprompt");
+        var k = null, n;
+        for (n = 0; n < 5 && !k; n++) { k = await esperaTecla(function () { return true; }, 900); T.put(31 + n, y + 1, ".", HI); pinta(); }
+        if (k) { modo = "instcd"; desenhaInst("CD", "O PC arrancou do CD."); pinta(); ev("boot:cd"); return; }
+        modo = "boot"; y += 3;
+      } else if (d === "USB-HDD") {
+        if (c.usbc === "Disabled" || !pc.usb) { await esp(250); continue; }
+        await esp(400); modo = "instusb"; desenhaInst("pen USB", "O PC arrancou da pen USB."); pinta(); ev("boot:usb"); return;
+      } else if (d === "Legacy LAN") {
+        if (c.lan === "Disabled" || c.lanrom === "Disabled") continue;
+        T.put(1, y, "PXE-E61: Media test failure, check cable", W); pinta(); await esp(900); T.put(1, y + 1, "PXE-M0F: Exiting PXE ROM.", W); pinta(); await esp(700); y += 3;
+      }
+    }
+    if (!repetir) {
+      T.put(1, y, "DISK BOOT FAILURE, INSERT SYSTEM DISK AND PRESS ENTER", HI); T.cur = [55, y]; modo = "bootfail"; pinta(); ev("boot:fail");
+      await esperaTecla(function (x) { return x === "Enter"; }); T.cur = null;
+    }
+  }
+}
+async function menuBoot() {
+  modo = "menuboot"; var op = ["Floppy", "Hard Disk", "CDROM", "USB-HDD", "Legacy LAN"], i = 1, j; ev("menuboot");
+  for (;;) {
+    T.cls(K); T.caixa(24, 7, 32, 10, HI, B); T.meio(7, " Select First Boot Device ", Y, B); for (j = 0; j < op.length; j++) T.put(27, 9 + j, dir(" " + (j + 1) + ". " + op[j], 26), j === i ? HI : W, j === i ? R : B);
+    T.meio(15, "↑↓:Move  ENTER:Boot  ESC:Cancel", W, B, 0, 24, 56); pinta();
+    var k = await esperaTecla(function (x) { return /^(Up|Down|Enter|Esc)$/.test(x); });
+    if (k === "Up") i = (i + op.length - 1) % op.length; if (k === "Down") i = (i + 1) % op.length; if (k === "Esc") return tabela();
+    if (k === "Enter") { var o = ordemBoot().filter(function (x) { return x !== op[i]; }); T.cls(K); return bootar([op[i]].concat(o)); }
+  }
+}
+function dataPt(d) { return pad(d.getDate()) + "/" + pad(d.getMonth() + 1) + "/" + d.getFullYear() + "  " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()); }
+function desenhaOS() {
+  var c = pc.cmos; T.cls(CY); T.caixa(13, 4, 54, 15, K, W); T.enche(14, 5, 52, 1, " ", HI, B); T.put(16, 5, "O sistema operativo arrancou", HI, B);
+  [["Arrancou de", "Disco rígido"], ["Data e hora", dataPt(agora()), dataCerta() && horaCerta() ? 1 : 0], ["Processador", "Pentium 4 " + ghz().replace(".", ",") + " GHz"], ["Velocidade", c.cache === "Disabled" ? "muito lenta (sem cache)" : "normal", c.cache === "Disabled" ? 0 : 1],
+   ["Memória", pc.hw.ram + " MB"], ["Som", c.ac97 === "Disabled" ? "não encontrado" : "a funcionar", c.ac97 === "Disabled" ? 0 : 1], ["Rede", c.lan === "Disabled" ? "não encontrada" : "a funcionar", c.lan === "Disabled" ? 0 : 1],
+   ["Portas USB", c.usbc === "Disabled" ? "não encontradas" : "a funcionar", c.usbc === "Disabled" ? 0 : 1], ["Leitor de CD", cdOK(c) ? "a funcionar" : "não encontrado", cdOK(c) ? 1 : 0]]
+    .forEach(function (x, i) { T.put(17, 7 + i, dir(x[0], 15), K, W); T.put(33, 7 + i, dir(x[1], 30), x[2] === 0 ? R : K, W); if (x[2] === 0) T.put(31, 7 + i, "►", R, W); });
+  T.meio(17, "Para entrar na BIOS, reinicia o PC.", B, W);
+}
+function desenhaInst(de, frase) { T.cls(B); T.put(2, 1, "Instalador do sistema operativo", HI, B); T.put(2, 2, rep("═", 34), HI, B); T.put(4, 5, frase, Y, B); T.put(4, 7, "Num PC a sério, a instalação começava aqui.", W, B); T.put(4, 9, "Tira " + (de === "CD" ? "o CD" : "a pen") + " e reinicia quando acabares.", W, B); T.enche(0, 24, 80, 1, " ", K, W); T.put(2, 24, "Fim da simulação deste arranque", K, W); }
+
+/* =====================================================================
+   3. O SETUP
+   ===================================================================== */
+function entraSetup() { modo = "setup"; S = { pg: "main", i: 0, mi: 0, f: 0, buf: "", ro: papel === "u", work: clone(pc.cmos), pw: clone(pc.pass), dlg: null, aviso: "" }; desenhaSetup(); ev("setup"); ev("pg:main"); }
+function sel(p) { return p.it.map(function (it, i) { return it.k && !(it.dim && it.dim(S.work)) ? i : -1; }).filter(function (i) { return i >= 0; }); }
+function moldura(divY, divX, y0, y1) {
+  T.put(0, 2, "╔" + rep("═", 78) + "╗", HI, B); for (var y = 3; y < 24; y++) { T.put(0, y, "║", HI, B); T.put(79, y, "║", HI, B); } T.put(0, 24, "╚" + rep("═", 78) + "╝", HI, B);
+  divY.forEach(function (d) { T.put(0, d, "╟" + rep("─", 78) + "╢", HI, B); });
+  for (y = y0; y <= y1; y++) T.put(divX, y, "│", HI, B); T.put(divX, 2, "╤", HI, B); T.put(divX, y1 + 1, "┴", HI, B);
+}
+function desenhaMenu() {
+  T.cls(B); T.meio(0, "BeiraBIOS - CMOS Setup Utility", HI, B); moldura([18, 21], 39, 3, 17);
+  MENU.forEach(function (m, n) { var x = n < 7 ? 3 : 43, y = 4 + (n % 7) * 2, a = S && S.i === n; T.put(x - 1, y, m.s ? "►" : " ", Y, B); T.put(x + 1, y, m.l, a ? HI : Y, a ? R : B); });
+  T.put(3, 19, "Esc : Quit", W, B); T.put(43, 19, "↑ ↓ → ←   : Select Item", W, B); T.put(3, 20, "F10 : Save & Exit Setup", W, B); T.put(43, 20, "Enter     : Select", W, B);
+  T.meio(22, S ? MENU[S.i].d : "", Y, B);
+}
+var MESES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], DIAS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+function campos(tp, d) { return tp === "data" ? [["", DIAS[d.getDay()] + ", "], [0, MESES[d.getMonth()]], ["", " "], [1, pad(d.getDate())], ["", " "], [2, String(d.getFullYear())]] : [[0, pad(d.getHours())], ["", " : "], [1, pad(d.getMinutes())], ["", " : "], [2, pad(d.getSeconds())]]; }
+function desenhaPagina(p, st) {
+  T.cls(B); T.meio(0, "BeiraBIOS - CMOS Setup Utility", HI, B); T.meio(1, p.t, HI, B); moldura([21], 53, 3, 20);
+  p.it.forEach(function (it, n) {
+    if (!it.l) return; var y = 3 + n, at = st.i === n, dim = it.dim && it.dim(st.work), x = 32;
+    if (it.tp === "sub") T.put(1, y, "►", Y, B);
+    T.put(3, y, it.l, dim ? DK : it.tp === "info" ? LC : HI, B);
+    if (it.tp === "data" || it.tp === "hora") campos(it.tp, agora()).forEach(function (c) { var s = c[1], on = at && c[0] === st.f; if (on && st.buf) s = dir(st.buf, s.length); T.put(x, y, s, on ? HI : Y, on ? R : B); x += s.length; });
+    else { var v = it.o ? "[" + st.work[it.k] + "]" : it.tp === "info" ? it.v(st.work) : "[" + it.v(st.work) + "]"; if (v.length > 21) v = v.slice(0, 20) + "]"; T.put(31, y, v, dim ? DK : at ? HI : it.tp === "info" ? LC : Y, at ? R : B); }
+  });
+  T.meio(3, "Item Help", HI, B, 0, 54, 79); T.put(54, 4, rep("─", 25), HI, B); T.put(53, 4, "├", HI, B); T.put(79, 4, "╢", HI, B);
+  T.put(55, 5, "Menu Level", W, B); T.put(68, 5, p.pai ? "► ►" : "►", Y, B);
+  var it = p.it[st.i], h = it && it.h; if (it && it.tp === "data") h = "Month first, then day and year."; if (it && it.tp === "sub") h = "Press Enter to enter the sub-menu."; if (it && it.o && it.o[0] === "Disabled" && it.o.length === 2 && !h) h = "Enabled = on   Disabled = off";
+  if (h) { var y = 7, l = ""; h.split(" ").forEach(function (w) { if ((l + w).length > 22) { T.put(55, y++, l, W, B); l = ""; } l += w + " "; }); T.put(55, y, l, W, B); }
+  T.put(1, 22, "↑↓→←:Move  Enter:Select  +/-/PU/PD:Value  F10:Save  ESC:Exit  F1:General Help", W, B);
+  T.put(4, 23, "F5: Previous Values     F6: Fail-Safe Defaults     F7: Optimized Defaults", W, B);
+}
+function desenhaDlg() {
+  var d = S.dlg; if (!d) return;
+  if (d.tp === "yn") { var w = d.t.length + 14, x = Math.floor((80 - w) / 2); T.caixa(x, 10, w, 3, HI, R); T.put(x + 3, 11, d.t + " (Y/N)? " + d.v, HI, R); T.cur = [x + 3 + d.t.length + 9, 11]; }
+  if (d.tp === "msg") { var mw = Math.max.apply(null, d.l.map(function (s) { return s.length; })) + 6, mx = Math.floor((80 - mw) / 2); T.caixa(mx, 10, mw, d.l.length + 2, HI, R); d.l.forEach(function (s, i) { T.meio(11 + i, s, HI, R); }); }
+  if (d.tp === "pass") { T.caixa(22, 10, 36, 3, HI, R); T.put(24, 11, d.t + rep("*", d.v.length), HI, R); T.cur = [24 + d.t.length + d.v.length, 11]; }
+  if (d.tp === "opt") {
+    var o = d.it.o, h = o.length + 6, y = Math.floor((23 - h) / 2) + 1; T.caixa(22, y, 36, h, HI, B); T.meio(y, " " + d.it.l + " ", Y, B);
+    o.forEach(function (s, i) { var a = i === d.i; T.put(24, y + 2 + i, dir(" " + s + " " + rep(".", 24 - s.length), 27) + (a ? "[■]" : "[ ]") + " ", a ? HI : W, a ? R : B); });
+    T.meio(y + h - 2, "↑↓:Move ENTER:Accept ESC:Abort", W, B);
+  }
+  if (d.tp === "help") { T.caixa(18, 4, 44, 14, HI, B); T.meio(4, " General Help ", Y, B); ["↑ ↓ → ←      Move", "Enter        Select", "+ / PgUp     Next value", "- / PgDn     Previous value", "F5           Previous Values", "F6           Fail-Safe Defaults", "F7           Optimized Defaults", "F10          Save and exit", "Esc          Exit"].forEach(function (s, i) { T.put(22, 6 + i, s, W, B); }); T.meio(16, "Press any key to continue...", W, B); }
+}
+function desenhaSetup() { T.cur = null; if (S.pg === "main") desenhaMenu(); else desenhaPagina(PAG[S.pg], S); desenhaDlg(); pinta(); }
+function abre(p) { if (S.pg === "main") S.mi = S.i; S.pg = p; S.f = 0; S.buf = ""; S.i = sel(PAG[p])[0]; ev("pg:" + p); }
+function volta() { var p = PAG[S.pg]; S.buf = ""; S.f = 0; if (p.pai) { var antes = S.pg; S.pg = p.pai; S.i = PAG[S.pg].it.findIndex(function (x) { return x.vai === antes; }); } else { S.pg = "main"; S.i = S.mi; } ev("pg:" + S.pg); }
+function yn(t, v, sim) { S.dlg = { tp: "yn", t: t, v: v, sim: sim }; }
+function msg() { S.dlg = { tp: "msg", l: Array.prototype.slice.call(arguments) }; }
+function dlgGuardar() { yn("SAVE to CMOS and EXIT", "Y", guardar); }
+function dlgSair() { yn("Quit Without Saving", "N", function () { ev("quit"); arranque(); }); }
+function guardar() { if (!S.ro) { pc.cmos = clone(S.work); pc.pass = clone(S.pw); if (pc.pilha) pc.chk = false; } ev("saved"); arranque(); }
+function semDireito() { if (S.ro) { msg("User password: read only", "Press any key to continue..."); return true; } return false; }
+function aplica(src, chaves) { chaves.forEach(function (k) { if (src[k] != null) S.work[k] = src[k]; }); ev("defaults"); }
+function chavesPg(p) { return PAG[p].it.filter(function (x) { return x.o; }).map(function (x) { return x.k; }); }
+var NSTD = Object.keys(OD).filter(function (k) { return !STDK[k]; });
+function mudaValor(it, delta) {
+  if (semDireito()) return;
+  if (it.o) { var o = it.o; S.work[it.k] = o[(o.indexOf(S.work[it.k]) + delta + o.length) % o.length]; ev("muda"); return; }
+  if (it.tp === "data" || it.tp === "hora") { S.buf = ""; var d = agora(), v = valCampo(it.tp, d); mexeCampo(it.tp, v[S.f] + delta, true); }
+}
+function valCampo(tp, d) { return tp === "data" ? [d.getMonth() + 1, d.getDate(), d.getFullYear()] : [d.getHours(), d.getMinutes(), d.getSeconds()]; }
+function mexeCampo(tp, n, roda) {
+  var d = agora(), y = d.getFullYear(), m = d.getMonth(), a = d.getDate(), h = d.getHours(), mi = d.getMinutes(), s = d.getSeconds();
+  var r = function (x, lo, hi) { return roda ? (x > hi ? lo : x < lo ? hi : x) : Math.min(hi, Math.max(lo, x)); };
+  if (tp === "data") { if (S.f === 0) m = r(n, 1, 12) - 1; if (S.f === 1) a = r(n, 1, new Date(y, m + 1, 0).getDate()); if (S.f === 2) y = r(n, 1999, 2098); a = Math.min(a, new Date(y, m + 1, 0).getDate()); }
+  else { if (S.f === 0) h = r(n, 0, 23); if (S.f === 1) mi = r(n, 0, 59); if (S.f === 2) s = r(n, 0, 59); }
+  poeRelogio(new Date(y, m, a, h, mi, s)); ev("relogio");
+}
+function aceitaBuf(it) { if (S.buf) { var n = parseInt(S.buf, 10); S.buf = ""; if (!semDireito()) mexeCampo(it.tp, n, false); } }
+function teclaDlg(k) {
+  var d = S.dlg, c = k.length === 1 ? k.toUpperCase() : "";
+  if (d.tp === "yn") {
+    if (c === "Y" || c === "N") { d.v = c; S.aviso = ""; }
+    else if (c === "S") S.aviso = "A BIOS está em inglês. Para dizer sim, carrega em Y (yes).";
+    else if (k === "Esc") S.dlg = null;
+    else if (k === "Enter") { S.dlg = null; if (d.v === "Y") d.sim(); }
+  } else if (d.tp === "msg" || d.tp === "help") S.dlg = null;
+  else if (d.tp === "opt") {
+    var n = d.it.o.length; if (k === "Up") d.i = (d.i + n - 1) % n; if (k === "Down") d.i = (d.i + 1) % n; if (k === "Esc") S.dlg = null;
+    if (k === "Enter") { S.dlg = null; S.work[d.it.k] = d.it.o[d.i]; ev("muda"); }
+  } else if (d.tp === "pass") {
+    if (k === "Backspace") d.v = d.v.slice(0, -1); else if (k === "Esc") S.dlg = null;
+    else if (k === "Enter") {
+      if (d.p1 == null) { if (!d.v) { S.pw[d.q] = ""; msg("PASSWORD DISABLED !!!", "Press any key to continue..."); } else S.dlg = { tp: "pass", t: "Confirm Password: ", v: "", q: d.q, p1: d.v }; }
+      else if (d.v === d.p1) { S.pw[d.q] = d.v; S.dlg = null; ev("pass-set"); }
+      else msg("Invalid Password !!!", "Press any key to continue...");
+    } else if (k.length === 1 && d.v.length < 8) d.v += k;
+  }
+}
+function teclaSetup(k) {
+  S.aviso = "";
+  if (S.dlg) { teclaDlg(k); if (S) desenhaSetup(); return; }
+  if (k === "F10") { dlgGuardar(); return desenhaSetup(); }
+  if (k === "F1") { S.dlg = { tp: "help" }; return desenhaSetup(); }
+  if (S.pg === "main") {
+    if (k === "Up") S.i = (S.i + 13) % 14; else if (k === "Down") S.i = (S.i + 1) % 14; else if (k === "Left" || k === "Right") S.i = (S.i + 7) % 14;
+    else if (k === "Esc") dlgSair();
+    else if (k === "Enter") {
+      var m = MENU[S.i]; if (m.s) abre(m.k);
+      else if (m.k === "fs") { if (!semDireito()) yn("Load Fail-Safe Defaults", "N", function () { aplica(FS, NSTD); }); }
+      else if (m.k === "od") { if (!semDireito()) yn("Load Optimized Defaults", "N", function () { aplica(OD, NSTD); }); }
+      else if (m.k === "sup" || m.k === "usr") { if (m.k === "usr" || !semDireito()) S.dlg = { tp: "pass", t: "Enter Password: ", v: "", q: m.k === "sup" ? "s" : "u" }; }
+      else if (m.k === "sav") dlgGuardar(); else dlgSair();
+    }
+    return desenhaSetup();
+  }
+  var p = PAG[S.pg], it = p.it[S.i], lst = sel(p), n = lst.indexOf(S.i), dh = it.tp === "data" || it.tp === "hora";
+  if (k === "Up" || k === "Down") { aceitaBuf(it); S.i = lst[(n + (k === "Down" ? 1 : lst.length - 1)) % lst.length]; S.f = 0; }
+  else if (k === "Esc") { aceitaBuf(it); if (!S.dlg) volta(); }
+  else if (dh && (k === "Right" || k === "Left" || k === "Enter")) { aceitaBuf(it); S.f = (S.f + (k === "Left" ? 2 : 1)) % 3; }
+  else if (dh && /^\d$/.test(k)) { S.buf += k; if (S.buf.length >= (it.tp === "data" && S.f === 2 ? 4 : 2)) aceitaBuf(it); }
+  else if (dh && k === "Backspace") S.buf = S.buf.slice(0, -1);
+  else if (k === "+" || k === "PgUp") mudaValor(it, 1);
+  else if (k === "-" || k === "PgDn") mudaValor(it, -1);
+  else if (k === "Enter") {
+    if (it.tp === "sub") abre(it.vai);
+    else if (it.tp === "act") { if (!semDireito()) { S.work["ide" + it.n] = "Auto"; ev("muda"); var nm = nomeIde(it.n, S.work); msg("IDE HDD Auto-Detection", nm === "None" ? "None" : nm + (it.n === 0 ? "   " + pc.hw.mb + " MB" : ""), "Press any key to continue..."); } }
+    else if (it.o) { if (!semDireito()) S.dlg = { tp: "opt", it: it, i: it.o.indexOf(S.work[it.k]) }; }
+  }
+  else if (k === "F5") yn("Load Previous Values", "N", function () { aplica(pc.cmos, chavesPg(S.pg)); });
+  else if (k === "F6") { if (!semDireito()) yn("Load Fail-Safe Defaults", "N", function () { aplica(FS, chavesPg(S.pg)); }); }
+  else if (k === "F7") { if (!semDireito()) yn("Load Optimized Defaults", "N", function () { aplica(OD, chavesPg(S.pg)); }); }
+  if (S) { var l2 = sel(PAG[S.pg] || p); if (S.pg !== "main" && l2.indexOf(S.i) < 0) S.i = l2[0]; desenhaSetup(); }
+}
+
+/* ---------- uma tecla chega ao PC ---------- */
+function tecla(k) {
+  if (!pc.on) { aviso("O PC está desligado. Carrega em Ligar."); return; }
+  if (pedido) { if (pedido.f(k)) { var p = pedido; pedido = null; p.ok(k); } else if (modo === "erro") aviso("Lê a última linha. Só F1 ou Del."); else if (modo === "bootfail") aviso("Lê a mensagem. Pede Enter."); return; }
+  if (modo === "pausa") { if (k === "Del") { run++; quer = "setup"; papel = ""; entraSetup(); } else if (k === "F12") { run++; menuBoot(); } else if (k === "Enter" || k === "Esc" || k === " ") { run++; tabela(); } return; }
+  if (modo === "negro" || modo === "post") { if ((k === "Del" || k === "F12") && !quer) { quer = k === "Del" ? "setup" : "menu"; if (modo === "post") { entrando(); pinta(); } } return; }
+  if (modo === "setup") return teclaSetup(k);
+  if (modo === "os" || modo === "instcd" || modo === "instusb") { if (k === "Del" || k === "F12") aviso("Tarde demais. O sistema já arrancou. Carrega em Reset."); return; }
+  if (modo === "tabela" || modo === "boot") { if (k === "Del") aviso("Tarde demais. O POST já acabou. Carrega em Reset."); return; }
+  if (modo === "parado") aviso("O PC parou. Desliga e volta a ligar.");
+}
+
+/* =====================================================================
+   4. PAINEL: AJUDA, TECLAS, TORRE
+   ===================================================================== */
+var avT = 0;
+function aviso(t, meio) { var a = $("#aviso"); a.textContent = t; a.hidden = false; a.classList.toggle("meio", !!meio); clearTimeout(avT); avT = setTimeout(avisoBase, 2600); }
+function avisoBase() {
+  var a = $("#aviso"), t = "", foco = document.activeElement === $("#ecra");
+  if (!pc.on) t = "O PC está desligado. Carrega em Ligar."; else if (!foco) t = "Clica no ecrã para usar o teclado";
+  a.classList.toggle("meio", !pc.on); a.textContent = t; a.hidden = !t;
+}
+var ESTADO = {
+  off: ["PC desligado", "ver", "Carrega em Ligar e prepara o dedo na tecla Del."], negro: ["A ligar", "ver", "O ecrã ainda não acordou."],
+  pausa: ["POST", "boot", "O PC testou as peças e está parado à tua espera. Lê a penúltima linha do ecrã e carrega na tecla que ela pede para entrar no SETUP."],
+  post: ["POST (Power-On Self-Test)", "boot", "O PC está a testar as peças. Carrega em Del agora para entrar na BIOS, ou em F12 para escolher de onde arrancar."],
+  logo: ["Logótipo", "boot", "O logótipo esconde o POST. Tab mostra o texto, Del entra na BIOS."],
+  erro: ["Erro no POST", "boot", "O PC parou porque encontrou um problema. F1 continua, Del entra na BIOS."],
+  senha: ["Enter Password", "seg", "A BIOS pede uma palavra-passe. Escreve-a e carrega em Enter."], parado: ["System halted", "seg", "Três palavras-passe erradas. O PC parou. Desliga e volta a ligar."],
+  tabela: ["Resumo do PC", "ver", "O POST acabou bem. A seguir o PC procura o sistema operativo."], boot: ["A procurar o sistema", "boot", "O PC percorre a ordem de arranque, um dispositivo de cada vez."],
+  fdfail: ["Non-System disk or disk error", "boot", "O PC arrancou da disquete, mas ela não tem sistema operativo."], bootfail: ["DISK BOOT FAILURE", "boot", "Nenhum dispositivo da ordem de arranque tem sistema."],
+  cdprompt: ["Press any key to boot from CD", "boot", "Carrega numa tecla qualquer nos próximos segundos para arrancar do CD."],
+  os: ["Sistema operativo", "ver", "A BIOS já fez o seu trabalho. Para entrar no SETUP, carrega em Reset e depois em Del."],
+  instcd: ["Instalador", "boot", "O PC arrancou do CD de instalação."], instusb: ["Instalador", "boot", "O PC arrancou da pen USB."], menuboot: ["Boot Menu", "boot", "Escolhes de onde arrancar só desta vez. A ordem guardada não muda."],
+  morto: ["Sem imagem", "cuidado", "As ventoinhas rodam, mas não há beep nem imagem. A BIOS tem valores que o PC não aguenta."]
+};
+function contexto() {
+  if (modo === "post" && quer) return [quer === "setup" ? "Entering SETUP" : "Entering Boot Menu", "boot", "Carregaste a tempo. Espera que o POST acabe."];
+  if (modo !== "setup") return ESTADO[modo] || ["", "ver", ""];
+  var d = S.dlg, r;
+  if (d) {
+    if (d.tp === "yn") return [d.t + " (Y/N)?", "sair", (d.t.indexOf("SAVE") === 0 ? "Guardar as mudanças e sair?" : d.t.indexOf("Quit") === 0 ? "Sair sem guardar?" : d.t.indexOf("Previous") > 0 ? "Voltar aos valores que estavam guardados?" : "Carregar estes valores?") + " Escreve Y (sim) ou N (não) e carrega em Enter.", S.aviso];
+    if (d.tp === "pass") return [d.t.trim(), "seg", d.p1 == null ? "Escreve até 8 letras ou números e carrega em Enter. Se deixares vazio, tiras a palavra-passe." : "Escreve a mesma palavra-passe outra vez."];
+    if (d.tp === "opt") { var v = d.it.o[d.i]; return [d.it.l + " = " + v, (ex(d.it.k) || "ver|").split("|")[0], (OPT[v] ? "«" + v + "» quer dizer " + OPT[v] + ". " : "") + "Escolhe com ↑ ↓ e aceita com Enter."]; }
+    if (d.tp === "help") return ["General Help", "ver", "A lista das teclas. Carrega numa tecla qualquer para fechar."];
+    return [d.l[0], "ver", "Carrega numa tecla qualquer para continuar."];
+  }
+  var it = S.pg === "main" ? MENU[S.i] : PAG[S.pg].it[S.i]; r = (ex(it.k) || "ver|").split("|");
+  var extra = S.pg === "hea" ? " Em repouso, o processador costuma ficar abaixo de 50 °C. Uma ventoinha a 0 RPM está parada." : S.pg === "std" && /^(video|halt)$/.test(it.k) ? " A memória em baixo está em K. Divide por 1024 para teres MB." : "";
+  return [it.l, r[0], r[1] + extra, S.aviso];
+}
+function pinta() {
+  T.pinta(); var c = contexto(), pt = $("#op-pt").checked;
+  if ($("#fa-en").textContent !== c[0]) $("#fa-en").textContent = c[0]; $("#fa-cat").textContent = pt ? CATS[c[1]] : ""; $("#fa-cat").className = "cat k-" + c[1]; $("#fa-cat").hidden = !pt;
+  var t = (pt ? c[2] : "Ajuda desligada. Lê o que está no ecrã.") + (c[3] ? " " + c[3] : ""), p = $("#fa-pt"); if (p.dataset.t !== t) { p.dataset.t = t; p.textContent = pt ? c[2] : "Ajuda desligada. Lê o que está no ecrã."; if (c[3]) p.appendChild(el("span", { "class": "alerta" }, " " + esc(c[3]))); }
+  $("#toca").hidden = !(modo === "senha" || (S && S.dlg && S.dlg.tp === "pass"));
+  torre();
+}
+function torre() {
+  $("#led").className = "led" + (pc.on ? " on" : ""); $("#q-est").textContent = pc.on ? "" : "DESLIGADO";
+  $("#bt-liga").textContent = pc.on ? "Desligar" : "Ligar"; $("#bt-liga").dataset.chama = pc.on ? "0" : "1"; $("#bt-reset").disabled = !pc.on; $("#g-liga").textContent = pc.on ? "Desligar" : "Ligar"; $("#g-reset").disabled = !pc.on;
+  var p = function (id, on, sim, nao, mau) { var b = $(id); b.setAttribute("aria-pressed", on); $("small", b).textContent = on ? sim : nao; b.classList.toggle("mau", !!mau && !on); };
+  p("#p-cd", pc.cd, "CD de instalação", "vazio"); p("#p-fd", pc.fd, "disquete dentro", "vazio"); p("#p-usb", pc.usb, "pen de instalação", "vazia");
+  p("#p-pilha", pc.pilha, "no sítio", "fora", 1); p("#p-cabo", pc.cabo, "ligado", "desligado", 1); p("#p-fan", pc.fan, "ligada", "desligada", 1);
+  var ab = !$("#dentro").hidden; $("small", $("#p-caixa")).textContent = ab ? "aberta" : "fechada"; $("#p-caixa").setAttribute("aria-expanded", ab);
+}
+function foca() { $("#ecra").focus({ preventScroll: true }); }
+$("#bt-liga").onclick = function () { if (pc.on) desliga(); else liga(); foca(); avisoBase(); };
+$("#bt-reset").onclick = function () { if (pc.on) { arranque(); foca(); avisoBase(); } };
+$("#g-liga").onclick = function () { $("#bt-liga").click(); }; $("#g-reset").onclick = function () { $("#bt-reset").click(); };
+[["#p-cd", "cd"], ["#p-fd", "fd"], ["#p-usb", "usb"]].forEach(function (x) { $(x[0]).onclick = function () { pc[x[1]] = !pc[x[1]]; torre(); ev("media"); foca(); }; });
+$("#p-caixa").onclick = function () { $("#dentro").hidden = !$("#dentro").hidden; torre(); };
+function dentro(f) { return function () { if (pc.on) { aviso("Primeiro desliga o PC.", true); return; } f(); torre(); ev("dentro"); }; }
+function semPilha() { pc.cmos = clone(OD); pc.pass = { s: "", u: "" }; pc.chk = true; poeRelogio(new Date(2004, 0, 1, 0, 0, 0)); }
+$("#p-pilha").onclick = dentro(function () { pc.pilha = !pc.pilha; semPilha(); if (pc.pilha) ev("cmos-limpa"); });
+$("#p-cabo").onclick = dentro(function () { pc.cabo = !pc.cabo; });
+$("#p-fan").onclick = dentro(function () { pc.fan = !pc.fan; });
+
+/* teclado verdadeiro */
+var MAPK = { Delete: "Del", Escape: "Esc", ArrowUp: "Up", ArrowDown: "Down", ArrowLeft: "Left", ArrowRight: "Right", PageUp: "PgUp", PageDown: "PgDn", Enter: "Enter", Backspace: "Backspace", F1: "F1", F2: "F2", F5: "F5", F6: "F6", F7: "F7", F8: "F8", F9: "F9", F10: "F10", F12: "F12" };
+function norm(e) { var k = MAPK[e.key]; if (k) return k; if (e.key === "Tab") return modo === "logo" ? "Tab" : null; return e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey ? e.key : null; }
+$("#ecra").addEventListener("keydown", function (e) { if (e.ctrlKey || e.metaKey) return; var k = norm(e); if (!k) return; e.preventDefault(); e.stopPropagation(); var b = $('#teclas [data-k="' + (k.length === 1 ? k.toUpperCase() : k) + '"]'); if (b) { b.classList.add("baixo"); setTimeout(function () { b.classList.remove("baixo"); }, 110); } tecla(k); });
+document.addEventListener("keydown", function (e) { if (document.activeElement === document.body && e.key === "Delete") { e.preventDefault(); foca(); tecla("Del"); } });
+$("#ecra").addEventListener("focus", avisoBase); $("#ecra").addEventListener("blur", avisoBase);
+$("#ecra").addEventListener("mousedown", function (e) { e.preventDefault(); var jaTinha = document.activeElement === $("#ecra"); foca(); if (jaTinha && (modo === "setup" || modo === "menuboot")) aviso("A BIOS antiga não tem rato. Usa as teclas."); });
+var TECLAS = [["Del", "F12"], ["Esc", "Enter"], ["Left", "Up", "Down", "Right"], ["-", "+"], ["F1", "F5", "F6", "F7", "F10"], ["Y", "N"]], NOMES = { Left: "←", Right: "→", Up: "↑", Down: "↓", "-": "−" }, LEIT = { Left: "Seta esquerda", Right: "Seta direita", Up: "Seta cima", Down: "Seta baixo", "-": "Menos", "+": "Mais" };
+function botaoTecla(k) { var b = el("button", { type: "button", "class": "tecla", "data-k": k }, NOMES[k] || k); if (LEIT[k]) b.setAttribute("aria-label", LEIT[k]); return b; }
+TECLAS.forEach(function (g) { var d = el("div"); g.forEach(function (k) { var b = botaoTecla(k); b.addEventListener("mousedown", function (e) { e.preventDefault(); }); b.onclick = function () { foca(); tecla(k); }; d.appendChild(b); }); $("#teclas").appendChild(d); });
+$("#toca-in").addEventListener("input", function () { var v = this.value; this.value = ""; if (v) Array.from(v).forEach(function (c) { tecla(c); }); });
+$("#toca-in").addEventListener("keydown", function (e) { if (e.key === "Enter" || (e.key === "Backspace" && !this.value)) { e.preventDefault(); tecla(MAPK[e.key]); } });
+$("#op-pt").checked = LS.get("pt", true); $("#op-som").checked = LS.get("som", true);
+$("#op-pt").onchange = function () { LS.set("pt", this.checked); pinta(); foca(); }; $("#op-som").onchange = function () { LS.set("som", this.checked); foca(); };
+$("#bt-grande").onclick = function () { var g = $("#posto").classList.toggle("grande"); this.textContent = g ? "Fechar ecrã grande" : "Ecrã grande"; document.body.style.overflow = g ? "hidden" : ""; setTimeout(function () { T.pinta(); foca(); }, 30); };
+
+/* relógio de 1 segundo: temperatura, hora, valores em direto */
+function tique() {
+  if (pc.on) { var alvo = 44 + (mhz() - 200) * 0.5; pc.temp += pc.fan ? (alvo - pc.temp) * 0.15 + jit(0.3) : 0.75; } else pc.temp += (24 - pc.temp) * 0.08;
+  if (pc.on && modo !== "morto") { var lim = parseInt(pc.cmos.shut, 10) || 100; if (pc.temp >= lim) { desliga("quente"); aviso("O PC desligou-se sozinho.", true); return; } }
+  if (modo === "setup" && (S.pg === "hea" || S.pg === "std")) desenhaSetup();
+  if (modo === "os") { desenhaOS(); T.pinta(); }
+}
+setInterval(function () { if (!window.Aula.emTeste) tique(); }, 1000);
+setInterval(function () { piscaOn = REDUZ ? true : !piscaOn; if (!REDUZ && T.temPisca()) T.pinta(); }, 530);
+if (window.ResizeObserver) new ResizeObserver(function () { T.pinta(); }).observe($("#cv"));
+
+/* =====================================================================
+   5. MISSÕES
+   ===================================================================== */
+function r(a) { return a[Math.floor(Math.random() * a.length)]; }
+function igualOD() { return NSTD.every(function (k) { return pc.cmos[k] === OD[k]; }); }
+function antes(a, b) { var o = ordemBoot(), i = o.indexOf(a), j = o.indexOf(b); return i >= 0 && (j < 0 || i < j); }
+var MIS = [
+  { e: 1, t: "Entra na BIOS", p: "Nunca entrei numa BIOS. Por onde começo?", monta: function () { pausado(); },
+    s: [["Carrega em <kbd>Del</kbd> para entrar na BIOS.", function (f, e) { return e === "setup"; }], ["Com as setas, escolhe <b>PC Health Status</b> e carrega em <kbd>Enter</kbd>.", function (f, e) { return e === "pg:hea"; }], ["Volta ao menu com <kbd>Esc</kbd>.", function (f, e) { return e === "pg:main"; }], ["Sai sem guardar: <kbd>Esc</kbd>, <kbd>Y</kbd>, <kbd>Enter</kbd>.", function (f, e) { return e === "quit"; }], ["O PC reiniciou. Carrega em <kbd>Del</kbd> a tempo e entra outra vez.", function (f, e) { return e === "setup"; }]],
+    d: "A tecla Del só funciona durante o POST. Se o sistema arrancar, carrega em Reset e tenta de novo.", sol: ["Del", "↓ seis vezes até PC Health Status, Enter", "Esc", "Esc, Y, Enter", "Del durante o POST"] },
+  { e: 1, t: "Que PC é este?", p: "Preciso da ficha deste PC antes de o arranjar.", monta: function () { pc.hw = r(HWS); pc.rpm = 2300 + Math.floor(Math.random() * 70) * 10; },
+    s: [["Quantos MB de RAM tem?", null, function (v) { var n = parseInt(v.replace(/\D/g, ""), 10); return n === pc.hw.ram ? 1 : n === pc.hw.ram * 1024 ? "Isso são K. Divide por 1024." : n === pc.hw.ram * 1024 - 1024 ? "Essa é só a Extended Memory." : "Vê Total Memory em Standard CMOS Features."; }],
+        ["Que modelo é o disco rígido?", null, function (v) { return v.replace(/\W/g, "").toUpperCase() === pc.hw.disco ? 1 : "Vê IDE Primary Master em Standard CMOS Features."; }],
+        ["A quantas rotações está a ventoinha do CPU?", null, function (v) { var n = parseInt(v.replace(/\D/g, ""), 10); return Math.abs(n - pc.rpm) <= 40 ? 1 : "Vê Current CPU FAN Speed em PC Health Status."; }]],
+    d: "As três respostas estão em Standard CMOS Features e em PC Health Status.", sol: ["Standard CMOS Features: Total Memory a dividir por 1024", "Standard CMOS Features: IDE Primary Master", "PC Health Status: Current CPU FAN Speed"] },
+  { e: 1, t: "O relógio está errado", p: "O PC acha que estamos em 2004.", monta: function () { poeRelogio(new Date(2004, 0, 1, 0, 7, 0)); },
+    s: [["Abre <b>Standard CMOS Features</b>.", function (f) { return f["pg:std"]; }], ["Acerta a data para hoje.", function () { return dataCerta(); }], ["Acerta a hora.", function () { return horaCerta(); }], ["Guarda e sai: <kbd>F10</kbd>, <kbd>Y</kbd>, <kbd>Enter</kbd>.", function (f, e) { return e === "saved"; }]],
+    d: "Com → passas do mês para o dia e para o ano. Podes mudar com + e −, ou escrever o número.", sol: ["Del, Enter em Standard CMOS Features", "Na data: mês com + ou −, →, dia, →, ano", "↓ para a hora, acerta horas e minutos", "F10, Enter (o Y já lá está)"] },
+  { e: 1, t: "Alguém mexeu em tudo", p: "O meu irmão andou a mudar coisas. Põe tudo como vinha de fábrica.", monta: function () { pc.cmos.cache = "Disabled"; pc.cmos.usbc = "Disabled"; pc.cmos.lan = "Disabled"; pc.cmos.quick = "Disabled"; pc.cmos.mfreq = "DDR266"; pc.cmos.num = "Off"; pc.cmos.agp = "4"; },
+    s: [["No menu, escolhe <b>Load Optimized Defaults</b> e responde <kbd>Y</kbd>.", function (f) { return f.defaults; }], ["Guarda e sai com <kbd>F10</kbd>.", function (f, e) { return e === "saved" && igualOD(); }], ["Confirma que o sistema arranca bem.", function (f, e) { return e === "boot:hdd" && igualOD(); }]],
+    d: "Load Optimized Defaults está na coluna da direita. A pergunta começa com N, por isso tens de carregar em Y.", sol: ["Del", "→, ↓ duas vezes até Load Optimized Defaults, Enter", "Y, Enter", "F10, Enter"] },
+  { e: 2, t: "Arrancar do CD", p: "Meti o CD para instalar o sistema, mas o PC ignora-o e arranca sempre do disco.", monta: function () { pc.cd = true; },
+    s: [["Põe <b>CDROM</b> antes de <b>Hard Disk</b> na ordem de arranque e guarda.", function (f, e) { return e === "saved" && antes("CDROM", "Hard Disk"); }], ["Quando aparecer «Press any key to boot from CD», carrega numa tecla.", function (f, e) { return e === "boot:cd"; }]],
+    d: "A ordem de arranque está em Advanced BIOS Features.", sol: ["Del, Advanced BIOS Features, Enter", "First Boot Device: Enter, escolhe CDROM, Enter", "F10, Enter", "Carrega em Enter quando aparecer Press any key"] },
+  { e: 2, t: "A disquete esquecida", p: "Aparece «Non-System disk or disk error». A disquete tem de ficar dentro do leitor.", monta: function () { pc.fd = true; },
+    s: [["Liga o PC e lê o erro.", function (f) { return f["boot:fdfail"]; }], ["Muda a ordem de arranque para o disco vir antes da disquete, e guarda.", function (f, e) { return e === "saved" && antes("Hard Disk", "Floppy"); }], ["O sistema arranca com a disquete lá dentro.", function (f, e) { return e === "boot:hdd" && pc.fd; }]],
+    d: "First Boot Device está em Floppy. O PC tenta a disquete antes do disco.", sol: ["Reset, Del", "Advanced BIOS Features, First Boot Device: Hard Disk", "F10, Enter"] },
+  { e: 2, t: "Instalar a partir da pen", p: "Tenho uma pen com o instalador, mas o PC nem a vê.", monta: function () { pc.usb = true; pc.cmos.usbc = "Disabled"; },
+    s: [["Liga as portas USB em <b>Integrated Peripherals</b>.", function () { return (S ? S.work : pc.cmos).usbc === "Enabled"; }], ["Põe <b>USB-HDD</b> antes de <b>Hard Disk</b> e guarda.", function (f, e) { return e === "saved" && antes("USB-HDD", "Hard Disk") && pc.cmos.usbc === "Enabled"; }], ["O PC arranca da pen.", function (f, e) { return e === "boot:usb"; }]],
+    d: "São duas mudanças em dois menus. Guarda só no fim, com F10.", sol: ["Integrated Peripherals, USB Controller: Enabled, Esc", "Advanced BIOS Features, First Boot Device: USB-HDD", "F10, Enter"] },
+  { e: 2, t: "O PC está mudo", p: "As colunas estão boas, mas o Windows diz que não há placa de som.", monta: function () { pc.cmos.ac97 = "Disabled"; },
+    s: [["Encontra a placa de som na BIOS, liga-a e guarda.", function (f, e) { return e === "saved" && pc.cmos.ac97 === "Auto"; }], ["O sistema arranca com som.", function (f, e) { return e === "boot:hdd" && pc.cmos.ac97 === "Auto"; }]],
+    d: "A placa de som vem na placa-mãe. Procura o menu das peças integradas.", sol: ["Integrated Peripherals, AC97 Audio: Auto", "F10, Enter"] },
+  { e: 2, t: "Disk boot failure", p: "Aparece uma mensagem em inglês e o PC não arranca.", monta: function () { pc.cmos.ide0 = "None"; },
+    s: [["Liga o PC e lê a mensagem.", function (f) { return f["boot:fail"]; }], ["Faz a BIOS voltar a detetar o disco e guarda.", function (f, e) { return e === "saved" && discoOK(pc.cmos); }], ["O sistema arranca.", function (f, e) { return e === "boot:hdd"; }]],
+    d: "Em Standard CMOS Features, o IDE Primary Master está em None. Entra nele.", sol: ["Reset, Del, Standard CMOS Features", "IDE Primary Master, Enter", "IDE HDD Auto-Detection, Enter", "F10, Enter"] },
+  { e: 2, t: "Bloqueia a BIOS", p: "Quero que os alunos liguem o PC sem palavra-passe, mas não entrem na BIOS.", monta: function () { pc.cmos.sec = "System"; },
+    s: [["Cria uma palavra-passe em <b>Set Supervisor Password</b>.", function () { return !!(S ? S.pw : pc.pass).s; }], ["Põe <b>Security Option</b> em <b>Setup</b> e guarda.", function (f, e) { return e === "saved" && pc.pass.s && pc.cmos.sec === "Setup"; }], ["Carrega em <kbd>Del</kbd>. A BIOS pede a palavra-passe. Escreve-a e entra.", function (f, e) { return e === "pass-ok-setup"; }]],
+    d: "Com System, o PC pede a palavra-passe a toda a gente. Com Setup, só a quem quer entrar na BIOS.", sol: ["Set Supervisor Password, escreve-a, Enter, repete, Enter", "Advanced BIOS Features, Security Option: Setup", "F10, Enter", "Del, escreve a palavra-passe, Enter"] },
+  { e: 3, t: "Ninguém sabe a palavra-passe", p: "Este PC velho do laboratório pede uma palavra-passe e ninguém a sabe.", monta: function () { pc.pass.s = r(["zebra77", "kiwi2004", "x9trance", "gralha5"]); pc.cmos.sec = "System"; },
+    s: [["Liga o PC e vê o pedido de palavra-passe.", function (f) { return f["pass-ask"]; }], ["Limpa a CMOS. Desliga o PC, abre a caixa, tira a pilha e volta a pô-la.", function (f) { return f["cmos-limpa"] && pc.pilha; }], ["A limpeza apagou tudo. Entra na BIOS, acerta a data e a hora, e guarda.", function (f, e) { return e === "saved" && dataCerta() && horaCerta(); }], ["O sistema arranca sem pedir nada.", function (f, e) { return e === "boot:hdd"; }]],
+    d: "Num PC a sério, tira o cabo da tomada e espera uns minutos sem pilha. Faz isto só nos PCs da bancada, com o professor.", sol: ["Desligar, Caixa, Pilha CMOS duas vezes", "Ligar, Del quando aparecer CMOS checksum error", "Standard CMOS Features: data e hora", "F10, Enter"] },
+  { e: 3, t: "Desliga-se sozinho", p: "O PC trabalha menos de um minuto e apaga-se.", monta: function () { pc.fan = false; pc.temp = 56; },
+    s: [["Entra em <b>PC Health Status</b> antes que ele se desligue.", function (f) { return f["pg:hea"]; }], ["Descobre a causa, desliga o PC e resolve dentro da caixa.", function () { return pc.fan; }], ["Volta a <b>PC Health Status</b> e confirma que a ventoinha roda.", function (f, e) { return e === "pg:hea" && pc.fan; }]],
+    d: "Compara a temperatura e as rotações da ventoinha do CPU. Aumentar o Shutdown Temperature não resolve nada.", sol: ["Del, PC Health Status: CPU FAN Speed está a 0 RPM", "Desligar, Caixa, Ventoinha do CPU", "Ligar, Del, PC Health Status"] },
+  { e: 3, t: "Ecrã preto", p: "Subi o CPU Host Clock para os jogos andarem mais. Agora o ecrã fica preto.", monta: function () { pc.cmos.host = "240MHz"; },
+    s: [["Liga o PC. Não há beep nem imagem.", function (f) { return f.noimg; }], ["Sem imagem não consegues entrar na BIOS. Limpa a CMOS.", function (f) { return f["cmos-limpa"] && pc.pilha; }], ["O sistema arranca outra vez, a 2,80 GHz.", function (f, e) { return e === "boot:hdd" && mhz() === 200; }]],
+    d: "A CMOS guarda as definições enquanto a pilha lhe dá energia.", sol: ["Desligar, Caixa, Pilha CMOS duas vezes", "Ligar, F1 para continuar"] },
+  { e: 3, t: "Exame", p: "Prepara este PC para a sala. Só conta o que estiver certo quando o sistema arrancar.", solto: true,
+    monta: function () { poeRelogio(new Date(2004, 0, 1, 3, 20, 0)); pc.fd = true; pc.cmos.ac97 = "Disabled"; pc.cmos.lan = "Disabled"; pc.cmos.sec = "System"; },
+    s: [["A data e a hora estão certas.", function () { return dataCerta() && horaCerta(); }], ["O som funciona.", function () { return pc.cmos.ac97 === "Auto"; }], ["A rede funciona.", function () { return pc.cmos.lan === "Enabled"; }], ["Arranca do disco com a disquete lá dentro.", function () { return pc.fd && antes("Hard Disk", "Floppy"); }], ["Ninguém entra na BIOS sem palavra-passe, mas o PC arranca sem ela.", function () { return pc.pass.s && pc.cmos.sec === "Setup"; }]],
+    d: "Faz as mudanças todas e guarda uma vez só, no fim.", sol: ["Standard CMOS Features: data e hora", "Integrated Peripherals: AC97 Audio em Auto, Onboard LAN Device em Enabled", "Advanced BIOS Features: First Boot Device em Hard Disk, Security Option em Setup", "Set Supervisor Password", "F10, Enter"] }
+];
+var M = null, feitas = LS.get("feitas", {});
+function comeca(n, semFoco) {
+  run++; pedido = null; S = null; papel = ""; quer = null;
+  M = { n: n, f: {}, ok: [], ult: false, dica: false, sol: false, fim: false };
+  pc = pcNovo(); modo = "off"; T.cls(K); $("#dentro").hidden = true;
+  if (n >= 0) MIS[n].monta();
+  pinta(); ficha(); lista(); avisoBase(); if (!semFoco) foca(); avisoBase();
+}
+function ev(e) {
+  if (!M) return; M.f[e] = 1; var m = MIS[M.n]; if (!m || M.fim) return;
+  var mudou = false;
+  if (m.solto) { if (e === "boot:hdd") { m.s.forEach(function (s, i) { M.ok[i] = !!s[1](M.f, e); }); mudou = true; } }
+  else for (var i = 0; i < m.s.length; i++) { if (M.ok[i]) continue; if (!m.s[i][1] || !m.s[i][1](M.f, e)) break; M.ok[i] = true; mudou = true; e = ""; }
+  if (mudou) { verFim(); ficha(); }
+}
+function verFim() { var m = MIS[M.n]; if (m.s.every(function (s, i) { return M.ok[i]; })) { M.fim = true; feitas[M.n] = 1; LS.set("feitas", feitas); lista(); bip(1320, 90); } }
+function estrelas(n) { return '<span class="estrelas" aria-label="' + n + ' de 3 estrelas">' + rep("★", n) + "</span>"; }
+function ficha() {
+  var f = $("#ficha"), m = MIS[M.n]; f.innerHTML = "";
+  if (!m) {
+    f.innerHTML = '<div class="ficha-h"><span>Modo livre</span></div><h3>Explora à vontade</h3><p>Um PC de 2004 sem avarias. Muda o que quiseres, guarda com <kbd>F10</kbd> e vê o que acontece no arranque.</p>';
+    var a0 = el("div", { "class": "acts" }), b0 = el("button", { type: "button", "class": "btn" }, "Repor o PC"); b0.onclick = function () { comeca(-1); }; a0.appendChild(b0); f.appendChild(a0); return;
+  }
+  f.appendChild(el("div", { "class": "ficha-h" }, "<span>Missão " + (M.n + 1) + "</span>" + estrelas(m.e))); f.appendChild(el("h3", {}, esc(m.t))); f.appendChild(el("p", { "class": "pedido" }, "«" + esc(m.p.replace(/«|»/g, '"')) + "»"));
+  var ol = el("ol", { "class": "passos" }), prox = m.solto ? -1 : m.s.findIndex(function (s, i) { return !M.ok[i]; });
+  m.s.forEach(function (s, i) {
+    var li = el("li", { "class": (M.ok[i] ? "feito" : "") + (i === prox && s[1] ? " agora" : "") }), d = el("div", {}, s[0]); li.appendChild(d);
+    if (s[2] && !M.ok[i]) {
+      d.className = "resp"; var sp = el("span"), inp = el("input", { id: "resp" + i, "aria-label": s[0], autocomplete: "off" }), bt = el("button", { type: "button", "class": "btn" }, "Verificar"), em = el("em", { role: "status" });
+      var vai = function () { if (!inp.value.trim()) return; var v = s[2](inp.value); if (v === 1) { M.ok[i] = true; verFim(); ficha(); } else em.textContent = "Ainda não. " + v; };
+      bt.onclick = vai; inp.addEventListener("keydown", function (e) { if (e.key === "Enter") vai(); }); if (M["v" + i]) inp.value = M["v" + i]; inp.addEventListener("input", function () { M["v" + i] = inp.value; }); sp.appendChild(inp); sp.appendChild(bt); d.appendChild(sp); d.appendChild(em);
+    }
+    ol.appendChild(li);
+  });
+  f.appendChild(ol);
+  if (M.fim) f.appendChild(el("div", { "class": "caixa ok", role: "status" }, "<b>Missão cumprida.</b>"));
+  if (M.dica) f.appendChild(el("div", { "class": "caixa" }, "<b>Dica</b>" + esc(m.d)));
+  if (M.sol) f.appendChild(el("div", { "class": "caixa" }, "<b>Solução</b><ol>" + m.sol.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>"));
+  var a = el("div", { "class": "acts" }), b = function (t, c, fn) { var x = el("button", { type: "button", "class": "btn " + c }, t); x.onclick = fn; a.appendChild(x); };
+  if (M.fim && M.n + 1 < MIS.length) b("Próxima missão", "cheio", function () { comeca(M.n + 1); });
+  b("Recomeçar", "", function () { comeca(M.n); }); if (!M.dica) b("Dica", "leve", function () { M.dica = true; ficha(); }); if (!M.sol) b("Ver solução", "leve", function () { M.sol = true; ficha(); });
+  f.appendChild(a);
+}
+function lista() {
+  var l = $("#lista"); l.innerHTML = "";
+  var add = function (n, i, t, e) { var li = el("li"), b = el("button", { type: "button", "class": feitas[n] ? "ok" : "" }, "<i>" + (feitas[n] ? "✓" : i) + "</i><span>" + esc(t) + "</span>" + (e ? estrelas(e) : "")); if (M.n === n) b.setAttribute("aria-current", "true"); b.onclick = function () { comeca(n); }; li.appendChild(b); l.appendChild(li); };
+  add(-1, "∞", "Modo livre"); MIS.forEach(function (m, n) { add(n, n + 1, m.t, m.e); });
+}
+
+/* =====================================================================
+   6. TREINOS
+   ===================================================================== */
+$("#legenda").innerHTML = Object.keys(CATS).map(function (k) { return '<li><b class="k-' + k + '">' + CATS[k] + "</b> <span class=\"muted\">" + { ver: "só para ler", boot: "por onde o PC começa", pecas: "ligar e desligar peças", seg: "palavras-passe", sair: "o que guardas", cuidado: "não mexas sem saber" }[k] + "</span></li>"; }).join("");
+
+/* mapa do ecrã: x, y, largura e altura em letras */
+var ZONAS = { titulo: [20, 0, 40, 2, "O título diz em que menu estás"], seta: [1, 6, 24, 1, "A seta ► abre outro ecrã"], valor: [30, 11, 18, 1, "Um valor entre [ ] que podes mudar"], info: [2, 19, 40, 1, "Informação sem [ ], só para ler"], ajuda: [54, 3, 25, 18, "O painel Item Help explica a opção"], teclas: [1, 22, 78, 2, "As teclas estão sempre em baixo"] };
+var MAPQ = [["teclas", "Onde vês as teclas que podes usar?"], ["titulo", "Onde vês em que menu estás?"], ["valor", "Qual destes valores podes mudar com + e −?"], ["info", "Qual destas linhas é só para ler?"], ["seta", "Que linha abre outro ecrã quando carregas em Enter?"], ["ajuda", "Onde está a ajuda sobre a opção escolhida?"]];
+var TM = new Tela($("#cv-mapa")), mi = 0;
+function desenhaMapa() { var t = T, off = pc.off; T = TM; pc.off = 0; desenhaPagina(PAG.std, { i: 8, f: 0, buf: "", work: clone(OD) }); T = t; pc.off = off; TM.pinta(); }
+function mapaQ() { $("#mapa-q").innerHTML = mi < MAPQ.length ? '<span class="n">' + (mi + 1) + " de " + MAPQ.length + '</span><p class="q">' + MAPQ[mi][1] + '</p><p class="fb" role="status" id="mapa-fb">Carrega na parte certa do ecrã.</p>' : '<p class="q">Sabes ler qualquer ecrã da BIOS.</p><p class="fb sim" role="status">' + MAPQ.length + " de " + MAPQ.length + '</p><div class="acts"><button class="btn" type="button" id="mapa-r">Recomeçar</button></div>'; if ($("#mapa-r")) $("#mapa-r").onclick = function () { mi = 0; $$("#mapa button").forEach(function (b) { b.className = ""; }); mapaQ(); }; }
+Object.keys(ZONAS).forEach(function (k) {
+  var z = ZONAS[k], b = el("button", { type: "button", "aria-label": z[4], "data-z": k }); b.style.left = z[0] / 80 * 100 + "%"; b.style.top = z[1] / 25 * 100 + "%"; b.style.width = z[2] / 80 * 100 + "%"; b.style.height = z[3] / 25 * 100 + "%";
+  b.onclick = function () { if (mi >= MAPQ.length) return; $$("#mapa .errado").forEach(function (x) { x.classList.remove("errado"); }); if (MAPQ[mi][0] === k) { b.className = "certo"; mi++; mapaQ(); var fb = $("#mapa-fb"); if (fb) { fb.className = "fb sim"; fb.textContent = "Certo. " + z[4] + "."; } } else { b.classList.add("errado"); var f2 = $("#mapa-fb"); f2.className = "fb nao"; f2.textContent = "Ainda não. " + z[4] + "."; } };
+  $("#mapa").appendChild(b);
+});
+
+/* treino das teclas */
+var TR = [["Entrar na BIOS durante o POST", "Del"], ["Abrir o menu escolhido", "Enter"], ["Voltar ao ecrã anterior", "Esc"], ["Passar ao valor seguinte", "+"], ["Guardar e sair", "F10"], ["Dizer que sim a «(Y/N)?»", "Y"], ["Arrancar da pen só desta vez", "F12"], ["Carregar os valores otimizados desta página", "F7"], ["Voltar aos valores que estavam guardados", "F5"], ["Ver a ajuda das teclas", "F1"]];
+var TRD = { Del: "Del entra na BIOS durante o POST", F12: "F12 abre o menu de arranque", Esc: "Esc volta atrás", Enter: "Enter abre ou aceita", "+": "+ passa ao valor seguinte", "-": "− passa ao valor anterior", F1: "F1 mostra a ajuda", F5: "F5 repõe os valores guardados", F6: "F6 carrega os valores seguros", F7: "F7 carrega os valores otimizados", F10: "F10 guarda e sai", Y: "Y quer dizer yes, sim", N: "N quer dizer no, não", Left: "As setas movem a seleção", Right: "As setas movem a seleção", Up: "As setas movem a seleção", Down: "As setas movem a seleção" };
+var ti = 0;
+(function () {
+  var q = $("#treino-q"); q.innerHTML = '<span class="n" id="tr-n"></span><p class="q" id="tr-p"></p><div class="grelha-t" id="tr-k"></div><p class="fb" id="tr-fb" role="status"></p><div class="acts"><button class="btn" type="button" id="tr-r">Recomeçar</button></div>';
+  ["Del", "Esc", "Enter", "-", "+", "F1", "F5", "F6", "F7", "F10", "F12", "Y", "N"].forEach(function (k) { var b = botaoTecla(k); b.id = "tr-" + k; b.onclick = function () { responde(k); }; $("#tr-k").appendChild(b); });
+  function mostra() { $("#tr-n").textContent = ti < TR.length ? (ti + 1) + " de " + TR.length : ""; $("#tr-p").textContent = ti < TR.length ? TR[ti][0] : "Já sabes as teclas todas."; }
+  function responde(k) { if (ti >= TR.length) return; var fb = $("#tr-fb"); if (TR[ti][1] === k) { fb.className = "fb sim"; fb.textContent = "Certo. " + TRD[k] + "."; ti++; mostra(); } else { fb.className = "fb nao"; fb.textContent = "Ainda não. " + TRD[k] + "."; } }
+  $("#tr-r").onclick = function () { ti = 0; $("#tr-fb").textContent = ""; mostra(); };
+  mostra();
+})();
+
+/* perguntas */
+var QZ = [
+  { p: "O que é o POST?", o: ["O teste às peças que o PC faz quando liga", "O menu onde mudas a hora", "O sistema operativo"], c: 0, w: "POST quer dizer Power-On Self-Test." },
+  { p: "Mudaste o First Boot Device e saíste com Esc, Y, Enter. O que aconteceu?", o: ["A mudança ficou guardada", "A mudança perdeu-se", "O PC voltou aos valores de fábrica"], c: 1, w: "Esc pergunta «Quit Without Saving». Só F10 guarda." },
+  { m: "DISK BOOT FAILURE, INSERT SYSTEM DISK AND PRESS ENTER", p: "O que confirmas primeiro na BIOS?", o: ["A temperatura", "Se o disco aparece em IDE Primary Master", "A palavra-passe"], c: 1, w: "Se o disco não aparece, o PC não tem de onde arrancar." },
+  { m: "CMOS checksum error - Defaults loaded", p: "A mensagem volta sempre que tiras o cabo da tomada. O que trocas?", o: ["A RAM", "O disco", "A pilha CR2032"], c: 2, w: "Sem pilha, a CMOS esquece a data e as definições." },
+  { m: "Non-System disk or disk error", p: "O que está a acontecer?", o: ["Há uma disquete esquecida no leitor", "O processador está quente", "A BIOS tem palavra-passe"], c: 0, w: "O PC tentou arrancar de um disco sem sistema." },
+  { p: "Queres que o PC arranque sem palavra-passe, mas que ninguém entre na BIOS. Como fica Security Option?", o: ["System", "Setup", "Disabled"], c: 1, w: "Setup pede a palavra-passe só para entrar na BIOS." },
+  { p: "A data aparece como 04/09/2026. Que dia é para a BIOS?", o: ["4 de setembro", "9 de abril"], c: 1, w: "Na BIOS o mês vem primeiro (mm:dd:yy)." },
+  { p: "Total Memory diz 1048576K. Quanta RAM é?", o: ["1 GB", "10 GB", "100 MB"], c: 0, w: "1048576 a dividir por 1024 dá 1024 MB, que é 1 GB." }
+];
+QZ.forEach(function (q, n) {
+  var d = el("div", { "class": "pergunta" }, (q.m ? '<span class="msg">' + esc(q.m) + "</span>" : "") + '<p class="q">' + esc(q.p) + '</p><div class="ops"></div><p class="fb" role="status"></p>');
+  q.o.forEach(function (o, i) { var b = el("button", { type: "button", "class": "op", id: "qz" + n + "-" + i }, esc(o)); b.onclick = function () { $$(".op", d).forEach(function (x) { x.classList.remove("errado"); }); var fb = $(".fb", d); if (i === q.c) { b.classList.add("certo"); fb.className = "fb sim"; fb.textContent = "Certo. " + q.w; } else { b.classList.add("errado"); fb.className = "fb nao"; fb.textContent = "Ainda não. Tenta outra vez."; } }; $(".ops", d).appendChild(b); });
+  $("#quiz").appendChild(d);
+});
+var ORD = ["Carregas no botão de ligar", "A BIOS faz o POST", "Um beep diz que as peças estão bem", "A BIOS procura o primeiro Boot Device", "O sistema operativo começa a carregar"], ordA = [3, 0, 4, 2, 1];
+(function () {
+  var d = el("div", { "class": "pergunta", id: "ordem" }, '<p class="q">Põe o arranque por ordem.</p><ol class="ordem"></ol><div class="acts"><button class="btn cheio" type="button" id="ord-v">Verificar</button></div><p class="fb" role="status"></p>');
+  $("#quiz").appendChild(d);
+  function mostra(ver) { var ol = $(".ordem", d); ol.innerHTML = ""; ordA.forEach(function (x, i) { var li = el("li", { "class": ver && x === i ? "certo" : "" }, "<span>" + ORD[x] + "</span>"), a = el("div", { "class": "acts" }); [[-1, "↑", "Subir"], [1, "↓", "Descer"]].forEach(function (m) { var b = el("button", { type: "button", "class": "btn", "aria-label": m[2] + ": " + ORD[x] }, m[1]); b.disabled = i + m[0] < 0 || i + m[0] > 4; b.onclick = function () { var t = ordA[i]; ordA[i] = ordA[i + m[0]]; ordA[i + m[0]] = t; mostra(); }; a.appendChild(b); }); li.appendChild(a); ol.appendChild(li); }); }
+  $("#ord-v").onclick = function () { mostra(true); var ok = ordA.every(function (x, i) { return x === i; }), fb = $(".fb", d); fb.className = "fb " + (ok ? "sim" : "nao"); fb.textContent = ok ? "Certo. É isto que acontece antes de veres o ambiente de trabalho." : "Ainda não. As linhas verdes já estão no sítio."; };
+  mostra();
+})();
+$$("#check input").forEach(function (c) { var g = LS.get("check", {}); c.checked = !!g[c.id]; c.onchange = function () { var h = LS.get("check", {}); h[c.id] = c.checked; LS.set("check", h); }; });
+$$("main section[data-toc]").forEach(function (s) { $("#toc").appendChild(el("a", { href: "#" + s.id }, esc(s.dataset.toc))); });
+
+/* =====================================================================
+   7. ARRANQUE DA PÁGINA E TESTES
+   ===================================================================== */
+window.Aula = { emTeste: false, tecla: tecla, get estado() { return { modo: modo, pg: S && S.pg, i: S && S.i, tela: T.texto(), pc: pc, M: M }; }, comeca: comeca };
+comeca(0, true); desenhaMapa();
+if (window.ResizeObserver) new ResizeObserver(function () { TM.pinta(); }).observe($("#cv-mapa"));
+if (document.hasFocus()) foca(); avisoBase();
+
+window.Aula.selfTest = async function () {
+  var out = [], add = function (ok, what, detail) { out.push({ ok: !!ok, what: what, detail: detail || "" }); };
+  var guardaFeitas = clone(feitas); window.Aula.emTeste = true; vel = 0.004;
+  var dorme = function (ms) { return new Promise(function (x) { setTimeout(x, ms); }); };
+  var ate = async function (f, max) { var t = Date.now(); while (!f()) { if (Date.now() - t > (max || 4000)) throw new Error("esperei demais em modo " + modo + " pg " + (S && S.pg)); await dorme(4); } };
+  var tt = function () { Array.prototype.forEach.call(arguments, tecla); };
+  var entra = async function () { if (!pc.on) { $("#bt-liga").click(); } else if (modo !== "pausa") $("#bt-reset").click(); if (modo === "pausa") return tt("Del"); await ate(function () { return modo === "post" || modo === "logo"; }); tt("Del"); await ate(function () { return modo === "setup" || modo === "erro" || modo === "senha"; }); };
+  var menu = function (k) { var n = 0; while (MENU[S.i].k !== k && n++ < 20) tt("Down"); tt("Enter"); };
+  var item = function (k) { var n = 0; while (PAG[S.pg].it[S.i].k !== k && n++ < 30) tt("Down"); if (PAG[S.pg].it[S.i].k !== k) throw new Error("não cheguei a " + k); };
+  var poe = function (k, v) { item(k); var n = 0; while (S.work[k] !== v && n++ < 12) tt("+"); };
+  var poeEnter = function (k, v) { item(k); tt("Enter"); var n = 0; while (S.dlg.it.o[S.dlg.i] !== v && n++ < 12) tt("Down"); tt("Enter"); };
+  var guarda = function () { tt("F10", "Enter"); };
+  var relogio = function () { var d = new Date(), w = function (n, l) { pad(n, l).split("").forEach(function (c) { tt(c); }); }; item("date"); w(d.getMonth() + 1); tt("Right"); w(d.getDate()); tt("Right"); w(d.getFullYear(), 4); item("time"); w(d.getHours()); tt("Enter"); w(d.getMinutes()); };
+  var senha = function (s) { s.split("").forEach(function (c) { tt(c); }); tt("Enter"); };
+  var SCR = [
+    async function () { tt("Del"); menu("hea"); tt("Esc", "Esc", "y", "Enter"); await ate(function () { return modo === "post"; }); tt("Del"); await ate(function () { return modo === "setup"; }); },
+    async function () { var vs = [String(pc.hw.ram * 1024), pc.hw.disco.toLowerCase(), String(pc.rpm + 12)]; await entra(); $("#resp0").value = vs[0]; $("#resp0").nextSibling.click(); if (!/1024/.test($("#ficha em").textContent)) throw new Error("sem aviso dos K"); vs[0] = String(pc.hw.ram); for (var i = 0; i < 3; i++) { $("#resp" + i).value = vs[i]; $("#resp" + i).nextSibling.click(); } },
+    async function () { await entra(); menu("std"); relogio(); guarda(); },
+    async function () { await entra(); menu("od"); tt("s"); if (!S.aviso) throw new Error("S sem aviso"); tt("y", "Enter"); guarda(); await ate(function () { return modo === "os"; }); },
+    async function () { $("#bt-liga").click(); await ate(function () { return modo === "os"; }); await entra(); menu("adv"); poeEnter("b1", "CDROM"); guarda(); await ate(function () { return modo === "cdprompt"; }); tt("Enter"); await ate(function () { return modo === "instcd"; }); },
+    async function () { $("#bt-liga").click(); await ate(function () { return modo === "fdfail"; }); await entra(); menu("adv"); poe("b1", "Hard Disk"); guarda(); await ate(function () { return modo === "os"; }); },
+    async function () { await entra(); menu("per"); poe("usbc", "Enabled"); tt("Esc"); menu("adv"); poe("b1", "USB-HDD"); guarda(); await ate(function () { return modo === "instusb"; }); },
+    async function () { await entra(); menu("per"); poe("ac97", "Auto"); guarda(); await ate(function () { return modo === "os"; }); },
+    async function () { $("#bt-liga").click(); await ate(function () { return modo === "bootfail"; }); await entra(); menu("std"); item("s0"); tt("Enter"); item("auto0"); tt("Enter", "Enter"); guarda(); await ate(function () { return modo === "os"; }); },
+    async function () { await entra(); menu("sup"); senha("abc1"); senha("abc1"); menu("adv"); poe("sec", "Setup"); guarda(); await ate(function () { return modo === "post"; }); tt("Del"); await ate(function () { return modo === "senha"; }); var devagar = async function (a) { for (var c of a) { tt(c); await dorme(5); } }; await devagar(["x", "x", "Enter", "Enter"]); await devagar(["a", "b", "c", "1", "Enter"]); await ate(function () { return modo === "setup"; }); },
+    async function () { $("#bt-liga").click(); await ate(function () { return modo === "senha"; }); $("#p-pilha").click(); if (!pc.pilha) throw new Error("tirou a pilha com o PC ligado"); $("#bt-liga").click(); $("#p-pilha").click(); $("#p-pilha").click(); $("#bt-liga").click(); await ate(function () { return modo === "erro"; }); tt("Del"); await ate(function () { return modo === "setup"; }); menu("std"); relogio(); guarda(); await ate(function () { return modo === "os"; }); },
+    async function () { for (var i = 0; i < 60 && modo !== "off" || i === 0; i++) { if (!i) { $("#bt-liga").click(); } tique(); } if (pc.on) throw new Error("não se desligou"); pc.temp = 50; await entra(); menu("hea"); $("#bt-liga").click(); $("#p-fan").click(); await entra(); menu("hea"); },
+    async function () { $("#bt-liga").click(); await ate(function () { return modo === "morto"; }); $("#bt-liga").click(); $("#p-pilha").click(); $("#p-pilha").click(); $("#bt-liga").click(); await ate(function () { return modo === "erro"; }); tt("F1"); await ate(function () { return modo === "os"; }); },
+    async function () { $("#bt-liga").click(); await ate(function () { return modo === "fdfail"; }); await entra(); menu("std"); relogio(); tt("Esc"); menu("per"); poe("ac97", "Auto"); poe("lan", "Enabled"); tt("Esc"); menu("adv"); poe("b1", "Hard Disk"); poe("sec", "Setup"); tt("Esc"); menu("sup"); senha("k9"); senha("k9"); guarda(); await ate(function () { return modo === "os"; }); }
+  ];
+  for (var i = 0; i < MIS.length; i++) {
+    try { comeca(i, true); var pre = M.ok.filter(Boolean).length; if (pre) throw new Error("passos já feitos ao começar"); await SCR[i](); await dorme(15); add(M.fim, "missão " + (i + 1) + " " + MIS[i].t, M.fim ? "" : JSON.stringify(M.ok) + " modo " + modo); }
+    catch (e) { add(false, "missão " + (i + 1) + " " + MIS[i].t, String(e.message || e)); }
+    add(MIS[i].sol.length && MIS[i].d, "missão " + (i + 1) + " tem dica e solução");
+  }
+  /* a data muda mas o resto não se guarda com Esc */
+  try { comeca(-1, true); await entra(); menu("adv"); poe("b1", "CDROM"); tt("Esc", "Esc", "y", "Enter"); add(pc.cmos.b1 === "Floppy", "sair sem guardar deita fora a mudança"); } catch (e) { add(false, "sair sem guardar", String(e)); }
+  try { comeca(-1, true); pc.pass.s = "a"; await entra(); for (i = 0; i < 3; i++) { tt("z"); await dorme(6); tt("Enter"); await dorme(6); tt("Enter"); await dorme(8); } add(modo === "parado", "três palavras-passe erradas param o PC", modo); } catch (e) { add(false, "três palavras-passe erradas", String(e)); }
+  try { comeca(-1, true); pc.pass = { s: "a", u: "b" }; await entra(); tt("b"); await dorme(6); tt("Enter"); await ate(function () { return modo === "setup"; }); menu("adv"); var b0 = S.work.b1; tt("+"); add(S.dlg && S.work.b1 === b0, "a palavra-passe de utilizador só deixa ler"); } catch (e) { add(false, "utilizador só lê", String(e)); }
+  try { comeca(-1, true); pc.usb = true; $("#bt-liga").click(); await ate(function () { return modo === "post"; }); tt("F12"); await ate(function () { return modo === "menuboot"; }); tt("Down"); await dorme(6); tt("Down"); await dorme(6); tt("Enter"); await ate(function () { return modo === "instusb"; }); add(pc.cmos.b1 === "Floppy", "F12 arranca da pen sem mudar a ordem"); } catch (e) { add(false, "F12", String(e)); }
+  try { comeca(-1, true); pc.cmos.b1 = "Legacy LAN"; pc.cmos.lanrom = "Enabled"; pc.cmos.logo = "Enabled"; pc.cmos.fda = "720K, 3.5 in."; $("#bt-liga").click(); await ate(function () { return modo === "logo"; }); tt("Tab"); await ate(function () { return modo === "erro"; }); add(/Floppy disk\(s\) fail/.test(T.texto()), "Floppy disk(s) fail com o tipo errado"); tt("F1"); await ate(function () { return /PXE-E61/.test(T.texto()); }); await ate(function () { return modo === "os"; }); add(true, "logótipo, PXE e depois disco"); } catch (e) { add(false, "logótipo e PXE", String(e)); }
+  try { comeca(-1, true); await entra(); Object.keys(PAG).forEach(function (p) { if (/^ide/.test(p)) return; while (S.pg !== "main") tt("Esc"); menu(p); for (var n = 0; n < 20; n++) tt("Down", "F1", "Enter"); tt("F7", "y", "Enter", "F5", "Esc", "F6", "Esc"); }); add(true, "todos os menus abrem"); } catch (e) { add(false, "todos os menus abrem", String(e)); }
+  add(Object.keys(TODOS).every(function (k) { return ex(k); }) && MENU.every(function (m) { return ex(m.k); }), "todas as opções têm explicação", Object.keys(TODOS).filter(function (k) { return !ex(k); }).join(" "));
+  add(Object.keys(TODOS).every(function (k) { var o = TODOS[k].o; return !o || (o.indexOf(OD[k]) >= 0 && o.indexOf(FS[k]) >= 0); }), "os valores de fábrica existem nas opções");
+  add(Object.keys(PAG).every(function (p) { return PAG[p].it.length <= 18 && PAG[p].it.every(function (it) { return !it.l || it.l.length <= 27; }); }), "as páginas cabem no ecrã");
+  add(!Object.keys(FALTAM).length, "todas as letras existem na fonte", Object.keys(FALTAM).join(" "));
+  QZ.forEach(function (q, n) { $("#qz" + n + "-" + (q.c ? 0 : 1)).click(); var mal = !$("#qz" + n + "-" + q.c).classList.contains("certo"); $("#qz" + n + "-" + q.c).click(); add(mal && $("#qz" + n + "-" + q.c).classList.contains("certo"), "pergunta " + (n + 1)); });
+  MAPQ.forEach(function (q) { $('#mapa [data-z="' + q[0] + '"]').click(); }); add(mi === MAPQ.length, "mapa do ecrã"); $("#mapa-r").click();
+  TR.forEach(function (q) { document.getElementById("tr-" + q[1]).click(); }); add(ti === TR.length, "treino das teclas"); $("#tr-r").click();
+  $("#ord-v").click(); var naoAinda = /Ainda/.test($("#ordem .fb").textContent); ordA = [0, 1, 2, 3, 4]; $("#ord-v").click(); add(naoAinda && /Certo/.test($("#ordem .fb").textContent), "ordem do arranque");
+  ordA = [3, 0, 4, 2, 1]; feitas = guardaFeitas; LS.set("feitas", feitas); vel = 1; window.Aula.emTeste = false; $$(".op").forEach(function (x) { x.classList.remove("certo", "errado"); }); $$(".fb").forEach(function (x) { if (x.id !== "mapa-fb") x.textContent = ""; });
+  comeca(0, true); desenhaMapa(); return out;
+};
+})();
+
+</script>
+
+</body></html>

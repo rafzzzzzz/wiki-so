@@ -1,0 +1,450 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Wiki de Sistemas Operativos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* VOICE everyday: the class handbook students open at home to revise
+   IDEA the computer cut into layers; every article hangs on the layer it explains
+   PICTURE the layer stack on the home page (VM nested inside the app layer), with the install steps under it
+   COLOUR the SO class series: grey-blue ground, navy ink, one colour per layer (SO teal, hardware amber, firmware coral, VM violet, install blue)
+   TYPE Space Grotesk headings + Inter text + JetBrains Mono for commands
+   LAYOUT laptop: article menu on the left, page on the right; phone: sticky bar with menu and search, menu slides in */
+:root{color-scheme:light dark;
+--bg:light-dark(#F1F4F6,#0D1217);--surface:light-dark(#FFFFFF,#141B22);--surface-2:light-dark(#E6EBEF,#1C252E);
+--fg:light-dark(#13202B,#E3E9EE);--muted:light-dark(#586774,#96A4B0);--line:light-dark(#D3DBE1,#26313B);
+--ink:light-dark(#123247,#BFE0F5);--on-c:light-dark(#FFFFFF,#0D1217);
+--k-user:light-dark(#B8236A,#FF7DB5);--k-app:light-dark(#1E5CD0,#86AAFF);--k-so:light-dark(#08776C,#3FD3C1);
+--k-hw:light-dark(#8C5A00,#E6B54C);--k-vm:light-dark(#6B3FD0,#B79BFF);--k-fw:light-dark(#B23A0E,#FF9466);--k-inst:light-dark(#1E5CD0,#86AAFF);
+--warn:light-dark(#8A5300,#F0B85A);--warn-soft:light-dark(#FCEFD6,#33260F);
+--f-d:"Space Grotesk",system-ui,sans-serif;--f-b:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--f-m:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{background:var(--bg);color:var(--fg);font:16.5px/1.6 var(--f-b);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:40}
+a{color:var(--ink);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--k-app);outline-offset:2px}
+h1,h2,h3{font-family:var(--f-d);line-height:1.1;letter-spacing:-.02em;color:var(--ink);margin:0}
+h1{font-size:clamp(32px,4.4vw,48px);font-weight:700}
+h2{font-size:24px;font-weight:700;margin:2.2em 0 .6em}
+h3{font-size:18px;font-weight:700}
+code,kbd,pre{font-family:var(--f-m);font-variant-ligatures:none}
+code{font-size:.9em;background:var(--surface-2);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+kbd{font-size:.85em;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--surface)}
+.k-user{--c:var(--k-user)}.k-app{--c:var(--k-app)}.k-so{--c:var(--k-so)}.k-hw{--c:var(--k-hw)}.k-vm{--c:var(--k-vm)}.k-fw{--c:var(--k-fw)}.k-inst{--c:var(--k-inst)}
+/* shell */
+.app{display:grid;grid-template-columns:minmax(0,1fr)}
+.side{background:var(--surface);border-right:1px solid var(--line);overflow-y:auto;padding:22px 14px 28px;padding-left:max(14px,env(safe-area-inset-left,0px))}
+.marca{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);padding:0 6px 16px}
+.marca svg{width:32px;height:32px;flex:none}
+.marca b{font:700 20px/1.1 var(--f-d);letter-spacing:-.02em;display:block}
+.marca small{color:var(--muted);font-size:13px}
+.procura{display:block;width:100%;font:16px var(--f-b);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.side .procura{margin-bottom:14px}
+#nav a{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--fg);font-size:15px;line-height:1.35}
+#nav a:hover{background:var(--surface-2)}
+#nav a[aria-current]{background:color-mix(in srgb,var(--c,var(--k-app)) 14%,var(--surface));font-weight:600;color:var(--ink)}
+.grupo{margin-top:14px}
+.gt{display:flex;align-items:center;gap:8px;margin:0 0 2px;padding:0 10px;font-size:13px;font-weight:600;color:var(--muted)}
+.gt::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.atual{margin:22px 10px 0;font-size:13px;color:var(--muted)}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:10px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px max(4vw,12px,env(safe-area-inset-right,0px)) 8px max(4vw,12px,env(safe-area-inset-left,0px))}
+.menu{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.topbar .procura{flex:1}
+.veu{position:fixed;inset:0;background:rgb(0 0 0/.4);z-index:29}
+@media(min-width:960px){.app{grid-template-columns:288px minmax(0,1fr)}.topbar,.veu{display:none}.side{position:sticky;top:0;height:100vh;height:100dvh}}
+@media(max-width:959px){.side{position:fixed;top:0;bottom:0;left:0;width:min(320px,86vw);z-index:30;transform:translateX(-105%);transition:transform .2s;padding-top:calc(22px + env(safe-area-inset-top,0px))}.side.open{transform:none;box-shadow:0 0 40px rgb(0 0 0/.3)}}
+.main{padding-block:32px 72px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+.estreito{max-width:780px;margin:0 auto}
+.lead{font-size:19px;line-height:1.5;color:var(--muted);margin:14px 0 0;max-width:42em}
+/* home */
+.figura{margin:36px 0 0}
+.figura h2{margin:0}
+.figura>p{margin:6px 0 14px;color:var(--muted)}
+.pilha{display:grid;gap:6px}
+.camada{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--c) 10%,var(--surface));min-height:68px}
+.camada .nome{background:var(--c);color:var(--on-c);padding:12px 16px}
+.camada .nome b{display:block;font:700 20px/1.15 var(--f-d);letter-spacing:-.01em}
+.camada .nome span{display:block;font-size:14px;line-height:1.4;margin-top:3px}
+.camada.so-nome{min-height:0}
+.camada.so-nome .nome{grid-column:1/-1;display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap;padding-block:10px}
+.camada.so-nome .liga{display:none}
+.liga{padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vm{flex:1 1 19rem;border:2px dashed var(--c);border-radius:10px;padding:10px 12px;background:color-mix(in srgb,var(--c) 8%,var(--surface))}
+.vm .vmt{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--c)}
+.mini{display:grid;gap:3px;margin-bottom:10px}
+.mini span{background:color-mix(in srgb,var(--c) 22%,var(--surface));border-radius:6px;padding:4px 10px;font-size:14px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:6px 14px;border-radius:999px;background:var(--surface);border:1.5px solid var(--c);color:var(--fg);text-decoration:none;font-weight:500;font-size:15px;line-height:1.25}
+.chip::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.chip:hover{background:color-mix(in srgb,var(--c) 14%,var(--surface))}
+.percurso{margin-top:22px}
+.percurso h3{margin-bottom:10px}
+@media(max-width:600px){.camada{grid-template-columns:minmax(0,1fr)}}
+/* flow */
+.fluxo{list-style:none;padding:0;margin:18px 0;display:grid;gap:28px;grid-template-columns:minmax(0,1fr);counter-reset:f}
+@media(min-width:720px){.fluxo{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}}
+.fluxo li{position:relative;counter-increment:f;background:color-mix(in srgb,var(--c,var(--k-app)) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--c,var(--k-app)) 30%,var(--line));border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.45}
+.fluxo li>a{display:block;text-decoration:none;color:inherit;margin:-12px -14px;padding:12px 14px;border-radius:12px}
+.fluxo li>a:hover{background:color-mix(in srgb,var(--c,var(--k-app)) 10%,transparent)}
+.fluxo b{display:flex;gap:8px;align-items:center;font:700 17px/1.2 var(--f-d);color:var(--ink);margin-bottom:4px}
+.fluxo b::before{content:counter(f);flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--c,var(--k-app));color:var(--on-c)}
+.fluxo span{display:block;color:var(--fg)}
+.fluxo li+li::after{content:"↓";position:absolute;left:20px;top:-26px;font:700 20px/1 var(--f-d);color:var(--c,var(--k-app))}
+@media(min-width:720px){.fluxo li+li::after{content:"→";left:-23px;top:50%;transform:translateY(-50%)}}
+.migalhas .sem{color:var(--muted)}
+/* article */
+.migalhas{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;font-size:14px}
+.cat{display:inline-flex;gap:7px;align-items:center;padding:3px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,var(--surface));color:var(--fg);font-weight:600}
+.cat::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.migalhas a{color:var(--muted)}
+.corpo>p,.corpo li{max-width:44em}
+.corpo ul,.corpo ol{padding-left:1.3em}
+.corpo li{margin:.35em 0}
+.passos li::marker{font-weight:700;color:var(--c)}
+.nota,.aviso,.seg{border-radius:12px;padding:12px 16px;margin:16px 0;font-size:15.5px;border:1px solid}
+.nota{background:var(--surface);border-color:var(--line)}
+.aviso{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 35%,var(--line))}
+.aviso b{color:var(--warn)}
+.seg{background:color-mix(in srgb,var(--k-user) 9%,var(--surface));border-color:color-mix(in srgb,var(--k-user) 35%,var(--line))}
+.seg b{color:var(--k-user)}
+.tabela{overflow-x:auto;margin:16px 0;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--muted);font-weight:600}
+tbody tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;color:var(--ink)}
+@media(max-width:600px){.tabela{padding:4px 14px}.tabela thead{display:none}.tabela tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.tabela tbody tr:last-child{border-bottom:0}.tabela td{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:10px;border:0;padding:2px 0}.tabela td::before{content:attr(data-l);color:var(--muted);font-size:14px;font-weight:400}.tabela td:first-child{display:block;padding-bottom:4px}.tabela td:first-child::before{content:none}}
+.camadas{display:grid;gap:4px;margin:16px 0}
+.camadas .c{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);border-radius:10px;overflow:hidden;background:color-mix(in srgb,var(--c) 10%,var(--surface))}
+.camadas .c>b{background:var(--c);color:var(--on-c);padding:9px 14px;font:700 16px/1.25 var(--f-d)}
+.camadas .c>span{padding:9px 14px;font-size:15px}
+.camadas .c.caixa{grid-template-columns:minmax(0,1fr);border:2px dashed var(--c);background:color-mix(in srgb,var(--c) 7%,var(--surface))}
+.camadas .c.caixa>b{background:none;color:var(--c);padding-bottom:0}
+.camadas .c.caixa>.camadas{margin:8px 12px 12px}
+@media(max-width:480px){.camadas .c{grid-template-columns:minmax(0,1fr)}}
+.trio{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);margin:16px 0}
+@media(min-width:640px){.trio{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.trio>div{background:color-mix(in srgb,var(--c) 10%,var(--surface));border-radius:12px;padding:14px 16px}
+.trio .grande{margin:0;font:700 32px/1 var(--f-d);color:var(--c)}
+.trio h3{margin:6px 0 6px}
+.trio p{margin:0;font-size:15px}
+.placa{display:grid;gap:18px;margin:16px 0}
+@media(min-width:680px){.placa{grid-template-columns:minmax(0,21rem) minmax(0,1fr);align-items:start}}
+.desenho{margin:0}
+.desenho svg{display:block;width:100%;height:auto;max-width:420px}
+.desenho figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.marcas circle{fill:#FFFFFF;stroke:var(--k-hw);stroke-width:3}
+.marcas text{fill:#13202B;font:700 15px var(--f-b);text-anchor:middle}
+.legenda{margin:0;padding-left:0;list-style:none;counter-reset:l;font-size:15px}
+.legenda li{counter-increment:l;position:relative;padding-left:38px;min-height:28px;margin:0 0 10px}
+.legenda li::before{content:counter(l);position:absolute;left:0;top:-2px;width:26px;height:26px;border-radius:50%;border:3px solid var(--k-hw);background:#fff;color:#13202B;display:grid;place-items:center;font-size:13px;font-weight:700}
+/* desenhos em SVG: as cores vêm das variáveis do tema, por isso servem no claro e no escuro */
+.corpo>.desenho{margin:20px 0 24px}
+.desenho svg.dg{max-width:400px}
+.dois{display:grid;gap:18px 22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.dois{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dois>figcaption{grid-column:1/-1;margin-top:0}
+.dg{font-family:var(--f-b);font-size:13px}
+.dg .t{fill:var(--fg)}
+.dg .tb{fill:var(--fg);font-weight:600}
+.dg .tm{fill:var(--muted);font-size:12px}
+.dg .tt{fill:var(--ink);font:700 17px var(--f-d)}
+.dg .mono{font-family:var(--f-m)}
+.dg .ln{stroke:var(--muted);stroke-width:1.2;fill:none}
+.dg .seta{stroke:var(--muted);stroke-width:2;fill:none}
+.dg .ponta{fill:var(--muted)}
+.dg .cx{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.dg .cor{fill:var(--c)}
+.dg .cor-t{fill:var(--c);font-weight:700}
+.dg .cor-l{stroke:var(--c);fill:none}
+.dg .suave{fill:color-mix(in srgb,var(--c) 14%,var(--surface));stroke:color-mix(in srgb,var(--c) 55%,var(--line));stroke-width:1.5}
+.dg .on{fill:var(--on-c);font-weight:700}
+.dg .fim{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.5}
+.partes{display:grid;gap:16px;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.parte>p{margin:0 0 6px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;font-size:15px}
+.parte>p b{font-family:var(--f-d);color:var(--ink)}
+.parte>p>span{color:var(--muted)}
+.barra{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px}
+.barra i{height:28px;display:grid;place-items:center;border-radius:4px;background:color-mix(in srgb,var(--k-hw) 20%,var(--surface));border:1px solid color-mix(in srgb,var(--k-hw) 45%,var(--line));font-style:normal}
+.barra i.p-vm{background:var(--k-vm);border-color:color-mix(in srgb,var(--k-vm) 60%,var(--surface))}
+.parte>p.quem{margin:6px 0 0;font-size:14px}
+.quem .vm-t{color:var(--k-vm);font-weight:600}
+.pratica{display:grid;gap:4px;margin:24px 0 0;padding:14px 18px;border-radius:12px;text-decoration:none;color:var(--fg);background:var(--surface);border:1.5px solid var(--k-fw)}
+.pratica small{color:var(--k-fw);font-weight:600;font-size:14px}
+.pratica b{font:700 19px/1.2 var(--f-d);color:var(--ink)}
+.pratica:hover{background:color-mix(in srgb,var(--k-fw) 8%,var(--surface))}
+.vizinhos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:40px}
+.vizinhos a{display:grid;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none;color:var(--ink);font-weight:600;line-height:1.3}
+.vizinhos a small{color:var(--muted);font-weight:400;font-size:13px;margin-bottom:2px}
+.vizinhos .seg-a{text-align:right}
+/* glossary + search */
+.letras{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 8px}
+.letras a{min-width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:var(--surface);text-decoration:none;font-weight:600}
+.letra{margin:28px 0 6px;font-size:22px}
+.termo{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr);gap:4px 18px;padding:10px 0;border-top:1px solid var(--line);margin:0}
+.termo dt{font-weight:700;color:var(--ink)}
+.termo dt::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--c);margin-right:8px;vertical-align:1px}
+.en{font-weight:400;color:var(--muted)}
+.termo dd{margin:0}
+.termo dd a{font-size:14px;margin-left:4px;white-space:nowrap}
+.termo.foco{background:color-mix(in srgb,var(--c) 12%,transparent);border-radius:8px;padding-inline:8px}
+@media(max-width:600px){.termo{grid-template-columns:minmax(0,1fr)}}
+.res{list-style:none;padding:0;margin:18px 0}
+.res li{border-top:1px solid var(--line);padding:12px 0}
+.res a.t{font:700 19px/1.25 var(--f-d);text-decoration:none;color:var(--ink)}
+.res p{margin:4px 0 0;font-size:15px;color:var(--muted)}
+.res .cat{font-size:13px;margin-left:8px;vertical-align:2px}
+mark{background:color-mix(in srgb,var(--k-hw) 30%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.vazio{color:var(--muted)}
+.rodape{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.side{transition:none}}
+</style>
+
+<div class="app">
+  <aside class="side" id="side" aria-label="Menu da wiki">
+    <a class="marca" href="#inicio">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="3" width="28" height="6" rx="2" fill="var(--k-app)"/><rect x="2" y="10.5" width="28" height="6" rx="2" fill="var(--k-so)"/><rect x="2" y="18" width="28" height="5" rx="2" fill="var(--k-fw)"/><rect x="2" y="24.5" width="28" height="5" rx="2" fill="var(--k-hw)"/></svg>
+      <span><b>Wiki de SO</b><small>Sistemas Operativos</small></span>
+    </a>
+    <input class="procura" id="q1" type="search" placeholder="Procurar na wiki" aria-label="Procurar na wiki" autocomplete="off">
+    <nav id="nav"></nav>
+    <p class="atual" id="atual"></p>
+  </aside>
+  <div>
+    <header class="topbar">
+      <button class="menu" id="menu" type="button" aria-label="Abrir o menu" aria-controls="side" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <input class="procura" id="q2" type="search" placeholder="Procurar na wiki" aria-label="Procurar na wiki" autocomplete="off">
+    </header>
+    <main class="main" id="main"></main>
+  </div>
+</div>
+<div class="veu" id="veu" hidden></div>
+
+<script src="conteudo.js"></script>
+<script>
+{
+const W = window.WIKI || { categorias: [], artigos: [], semanas: [], glossario: [], camadas: [], percurso: [] };
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const tira = c => c.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const norm = s => tira(String(s));
+/* same length as the input, so positions found in it work on the original text */
+const normC = s => String(s).split('').map(c => { const n = tira(c); return n.length === 1 ? n : c.toLowerCase().charAt(0) || ' '; }).join('');
+const slug = s => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const CAT = {}; W.categorias.forEach(c => CAT[c.id] = c);
+const ART = {}; W.artigos.forEach(a => ART[a.id] = a);
+const ordem = W.categorias.flatMap(c => W.artigos.filter(a => a.cat === c.id));
+const main = $('#main'), side = $('#side'), veu = $('#veu'), btn = $('#menu');
+const qs = [$('#q1'), $('#q2')];
+const telemovel = matchMedia('(max-width:959px)');
+
+const chip = id => { const a = ART[id]; return a ? `<a class="chip k-${a.cat}" href="#${a.id}">${a.titulo}</a>` : ''; };
+const praticaHTML = l => (l || []).map(p => `<a class="pratica" href="${esc(p.url)}" target="_blank" rel="noopener"><small>Praticar</small><b>${p.nome}</b><span>${p.texto}</span></a>`).join('');
+const rodape = () => `<footer class="rodape">Wiki das aulas de Sistemas Operativos. Atualizada a ${W.atualizado}. Os desenhos são esquemas simplificados.</footer>`;
+
+function vSide() {
+  $('#nav').innerHTML = `<a href="#inicio" data-r="inicio">Início</a><a href="#glossario" data-r="glossario">Glossário</a>` +
+    W.categorias.map(c => {
+      const l = ordem.filter(a => a.cat === c.id);
+      return l.length ? `<div class="grupo k-${c.id}"><p class="gt">${c.nome}</p>${l.map(a => `<a href="#${a.id}" data-r="${a.id}">${a.titulo}</a>`).join('')}</div>` : '';
+    }).join('');
+  $('#atual').textContent = 'Atualizada a ' + W.atualizado;
+}
+
+function vInicio() {
+  const vm = d => `<div class="vm k-vm"><p class="vmt">${d.nome}</p><div class="mini">${d.linhas.map(l => `<span class="k-${l.k}">${l.t}</span>`).join('')}</div><div class="chips">${d.artigos.map(chip).join('')}</div></div>`;
+  const pilha = W.camadas.map(c => {
+    const vazio = !c.dentro && !c.artigos.length;
+    return `<div class="camada k-${c.k}${vazio ? ' so-nome' : ''}"><div class="nome"><b>${c.nome}</b><span>${c.papel}</span></div><div class="liga">${c.dentro ? vm(c.dentro) : ''}${c.artigos.map(chip).join('')}</div></div>`;
+  }).join('');
+  main.innerHTML = `<div class="wrap">
+  <header><h1>Wiki de Sistemas Operativos</h1><p class="lead">${W.lema}</p></header>
+  <section class="figura" aria-labelledby="t-pilha"><h2 id="t-pilha">O que há entre ti e o hardware</h2><p>Cada botão abre o artigo dessa parte.</p>
+  <div class="pilha">${pilha}</div>
+  <div class="percurso k-inst"><h3>Como se instala um SO num PC</h3><ol class="fluxo">${W.percurso.map(p => `<li><a href="#${p.artigo}"><b>${p.nome}</b><span>${p.texto}</span></a></li>`).join('')}</ol></div></section>
+  ${rodape()}</div>`;
+}
+
+function vArtigo(a) {
+  const i = ordem.indexOf(a), ant = ordem[i - 1], seg = ordem[i + 1];
+  main.innerHTML = `<article class="estreito k-${a.cat}">
+  <div class="migalhas"><span class="cat">${CAT[a.cat] ? CAT[a.cat].nome : ''}</span><span class="sem">Semana ${a.semana}</span></div>
+  <h1>${a.titulo}</h1><p class="lead">${a.resumo}</p>
+  <div class="corpo">${a.html}</div>${praticaHTML(a.pratica)}
+  <nav class="vizinhos" aria-label="Outros artigos">${ant ? `<a href="#${ant.id}"><small>Anterior</small>${ant.titulo}</a>` : '<span></span>'}${seg ? `<a class="seg-a" href="#${seg.id}"><small>Seguinte</small>${seg.titulo}</a>` : '<span></span>'}</nav>
+  ${rodape()}</article>`;
+  main.querySelectorAll('.tabela table').forEach(t => {
+    const cab = Array.from(t.querySelectorAll('thead th'), th => th.textContent.trim());
+    t.querySelectorAll('tbody tr').forEach(tr => Array.from(tr.children).forEach((td, k) => td.setAttribute('data-l', cab[k] || '')));
+  });
+}
+
+function vGloss() {
+  const g = W.glossario.slice().sort((a, b) => a.termo.localeCompare(b.termo, 'pt'));
+  const grupos = {};
+  g.forEach(t => { const L = norm(t.termo).charAt(0).toUpperCase(); (grupos[L] = grupos[L] || []).push(t); });
+  const letras = Object.keys(grupos);
+  main.innerHTML = `<div class="estreito"><h1>Glossário</h1><p class="lead">As palavras das aulas, por ordem alfabética. Cada uma leva ao artigo onde é explicada.</p>
+  <nav class="letras" aria-label="Letras">${letras.map(L => `<a href="#g-${slug(grupos[L][0].termo)}">${L}</a>`).join('')}</nav>
+  ${letras.map(L => `<h2 class="letra">${L}</h2><dl>${grupos[L].map(t => {
+    const a = ART[t.artigo];
+    return `<div class="termo k-${a ? a.cat : 'so'}" id="g-${slug(t.termo)}"><dt>${t.termo}${t.en ? ` <span class="en" lang="en">/ ${t.en}</span>` : ''}</dt><dd>${t.def}${a ? ` <a href="#${a.id}">${a.titulo} ›</a>` : ''}</dd></div>`;
+  }).join('')}</dl>`).join('')}${rodape()}</div>`;
+}
+
+/* search */
+const blocos = /<(\/?)(p|li|td|th|h2|h3|div|tr|br|ol|ul|figure|figcaption|dt|dd|pre)\b/gi;
+const IDX = W.artigos.map(a => {
+  const d = document.createElement('div');
+  d.innerHTML = a.html.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(blocos, ' <$1$2');
+  const corpo = (d.textContent || '').replace(/\s+/g, ' ').trim();
+  return { a, corpo, t: norm(a.titulo), r: norm(a.resumo), c: normC(corpo) };
+});
+function procurar(q) {
+  const ws = norm(q).split(/\s+/).filter(w => w.length > 1);
+  if (!ws.length) return null;
+  const arts = IDX.map(x => {
+    const tudo = x.t + ' ' + x.r + ' ' + x.c;
+    if (!ws.every(w => tudo.includes(w))) return null;
+    let s = 0;
+    ws.forEach(w => { if (x.t.includes(w)) s += 10; if (x.r.includes(w)) s += 4; s += Math.min(5, x.c.split(w).length - 1); });
+    return { x, s };
+  }).filter(Boolean).sort((a, b) => b.s - a.s);
+  const gl = W.glossario.filter(t => { const n = norm(t.termo + ' ' + (t.en || '') + ' ' + t.def); return ws.every(w => n.includes(w)); });
+  return { ws, arts, gl };
+}
+function realca(txt, ws) {
+  const n = normC(txt), m = [];
+  ws.forEach(w => { let p = 0; while ((p = n.indexOf(w, p)) > -1) { m.push([p, p + w.length]); p += w.length; } });
+  m.sort((a, b) => a[0] - b[0]);
+  let out = '', k = 0;
+  m.forEach(([s, e]) => { if (s < k) return; out += esc(txt.slice(k, s)) + '<mark>' + esc(txt.slice(s, e)) + '</mark>'; k = e; });
+  return out + esc(txt.slice(k));
+}
+function trecho(x, ws) {
+  const i = x.c.indexOf(ws[0]);
+  if (i < 0 || x.r.includes(ws[0])) return realca(x.a.resumo, ws);
+  const a = Math.max(0, i - 70), b = Math.min(x.corpo.length, i + 120);
+  return realca((a ? '…' : '') + x.corpo.slice(a, b) + (b < x.corpo.length ? '…' : ''), ws);
+}
+function vPesquisa(q) {
+  const r = procurar(q);
+  if (!r) return rota();
+  const n = r.arts.length + r.gl.length;
+  main.innerHTML = `<div class="estreito"><h1>Procurar</h1><p class="lead">${n ? `${n} ${n === 1 ? 'resultado' : 'resultados'} para «${esc(q)}».` : `Nada encontrado para «${esc(q)}». Experimenta outra palavra, como RAM, ISO ou UEFI.`}</p>
+  ${r.arts.length ? `<ul class="res">${r.arts.map(({ x }) => `<li><a class="t" href="#${x.a.id}">${x.a.titulo}</a><span class="cat k-${x.a.cat}">${CAT[x.a.cat] ? CAT[x.a.cat].nome : ''}</span><p>${trecho(x, r.ws)}</p></li>`).join('')}</ul>` : ''}
+  ${r.gl.length ? `<h2>No glossário</h2><ul class="res">${r.gl.map(t => `<li><a class="t" href="#g-${slug(t.termo)}">${realca(t.termo, r.ws)}${t.en ? ` <span class="en" lang="en">/ ${realca(t.en, r.ws)}</span>` : ''}</a><p>${realca(t.def, r.ws)}</p></li>`).join('')}</ul>` : ''}</div>`;
+  marcar('');
+}
+
+function marcar(r) {
+  side.querySelectorAll('#nav a').forEach(a => { if (a.dataset.r === r) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+}
+function rota() {
+  const h = decodeURIComponent(location.hash.slice(1)) || 'inicio';
+  let r = h;
+  if (ART[h]) vArtigo(ART[h]);
+  else if (h === 'glossario' || h.indexOf('g-') === 0) { vGloss(); r = 'glossario'; }
+  else { vInicio(); r = 'inicio'; }
+  marcar(r);
+  if (h.indexOf('g-') === 0) {
+    const el = document.getElementById(h);
+    if (el) { el.classList.add('foco'); el.scrollIntoView({ block: 'center' }); }
+  } else window.scrollTo(0, 0);
+}
+
+/* menu on phones */
+function menu(abrir) {
+  side.classList.toggle('open', abrir);
+  veu.hidden = !abrir;
+  btn.setAttribute('aria-expanded', String(abrir));
+  side.inert = telemovel.matches && !abrir;
+  if (abrir) qs[0].focus({ preventScroll: true });
+}
+btn.addEventListener('click', () => menu(true));
+veu.addEventListener('click', () => menu(false));
+telemovel.addEventListener('change', () => menu(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && side.classList.contains('open')) menu(false); });
+
+const limpar = () => qs.forEach(o => { o.value = ''; });
+qs.forEach(inp => {
+  inp.addEventListener('input', () => {
+    qs.forEach(o => { if (o !== inp) o.value = inp.value; });
+    const v = inp.value.trim();
+    if (v.length >= 2) vPesquisa(v); else rota();
+  });
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); const f = main.querySelector('.res a'); if (f) ir(f.getAttribute('href')); }
+    if (e.key === 'Escape' && inp.value) { e.stopPropagation(); limpar(); rota(); }
+  });
+});
+function ir(href) {
+  if (href === location.hash) { limpar(); rota(); } else location.hash = href;
+  if (side.classList.contains('open')) menu(false);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  e.preventDefault();
+  ir(a.getAttribute('href'));
+});
+addEventListener('hashchange', () => { limpar(); rota(); });
+
+vSide();
+menu(false);
+rota();
+
+window.Aula = {
+  selfTest() {
+    const r = [], t = (ok, what, detail) => r.push({ ok: !!ok, what, detail: detail || '' });
+    const ids = W.artigos.map(a => a.id);
+    t(new Set(ids).size === ids.length, 'ids dos artigos são únicos', ids.join(','));
+    W.artigos.forEach(a => t(CAT[a.cat], 'categoria existe: ' + a.id, a.cat));
+    const rotas = new Set(['inicio', 'glossario', ...ids, ...W.glossario.map(g => 'g-' + slug(g.termo))]);
+    const ligacoes = [];
+    W.artigos.forEach(a => (a.html.match(/href="#([^"]+)"/g) || []).forEach(m => ligacoes.push([a.id, m.slice(7, -1)])));
+    ligacoes.forEach(([de, para]) => t(rotas.has(para), `ligação #${para} em ${de}`));
+    W.semanas.forEach(s => s.artigos.forEach(id => t(ART[id], `semana ${s.n} aponta para ${id}`)));
+    W.glossario.forEach(g => t(ART[g.artigo], `glossário ${g.termo} aponta para ${g.artigo}`));
+    W.camadas.forEach(c => c.artigos.concat(c.dentro ? c.dentro.artigos : []).forEach(id => t(ART[id], `camada ${c.nome} aponta para ${id}`)));
+    W.percurso.forEach(p => t(ART[p.artigo], `percurso ${p.nome} aponta para ${p.artigo}`));
+    const guarda = location.hash;
+    ['#inicio', '#glossario', ...ids.map(i => '#' + i)].forEach(h => {
+      try { history.replaceState(null, '', h); rota(); t(main.children.length > 0, 'mostra ' + h); } catch (e) { t(false, 'mostra ' + h, String(e)); }
+    });
+    [['memoria', 'cpu-ram-disco'], ['ventoy', 'pen-usb-arranque'], ['secure boot', 'bios-e-uefi'], ['hipervisor', 'maquinas-virtuais'], ['espelho', 'ficheiros-iso']].forEach(([q, id]) => {
+      const res = procurar(q); t(res && res.arts.length && res.arts[0].x.a.id === id, `procurar «${q}» dá ${id} primeiro`, res && res.arts.map(x => x.x.a.id).join(','));
+    });
+    vPesquisa('placa grafica'); t(main.querySelectorAll('mark').length > 0, 'pesquisa realça as palavras');
+    const host = procurar('host'); t(host && host.gl.some(g => g.termo === 'Anfitrião'), 'procurar «host» encontra Anfitrião no glossário');
+    t(!document.querySelector('#nav a[href="#semanas"]') && !/#semanas/.test(JSON.stringify(W)), 'não há ligações para a página das semanas');
+    history.replaceState(null, '', '#glossario'); rota();
+    t(main.querySelectorAll('.termo .en').length === W.glossario.filter(g => g.en).length, 'glossário mostra os termos em inglês');
+    t(!W.glossario.some(g => ['GPT', 'MBR', 'POST', 'Snapshot', 'Partição'].includes(g.termo)), 'termos ainda não dados ficam fora do glossário');
+    const porDar = W.artigos.map(a => a.html + ' ' + a.resumo).join(' ').match(/\b(snapshots?|sha256|hash|gpt|mbr|nvme|m\.2|socket|cmos|nat|drivers?|post|lts)\b/gi) || [];
+    t(porDar.every(w => w === 'LTS'), 'artigos sem matéria ainda não dada', porDar.join(','));
+    history.replaceState(null, '', '#inicio'); rota();
+    t(!main.querySelector('.semana,.ultima') && !/Semana a semana|Última aula/.test(main.textContent), 'início sem as aulas semanais');
+    history.replaceState(null, '', '#bios-e-uefi'); rota();
+    t(!main.querySelector('.teste,details'), 'artigos sem perguntas no fim');
+    const desenhos = { 'cpu-ram-disco': 2, 'motherboard': 1, 'bios-e-uefi': 2, 'pen-usb-arranque': 1 };
+    ids.forEach(id => {
+      history.replaceState(null, '', '#' + id); rota();
+      if (desenhos[id]) t(main.querySelectorAll('.corpo figure').length === desenhos[id], `${id} tem ${desenhos[id]} desenho(s)`, String(main.querySelectorAll('.corpo figure').length));
+      main.querySelectorAll('.corpo svg').forEach((s, k) => t(s.getAttribute('role') === 'img' && s.getAttribute('aria-label'), `desenho ${k + 1} de ${id} tem descrição`));
+      const sids = Array.from(main.querySelectorAll('.corpo svg [id]'), e => e.id);
+      t(new Set(sids).size === sids.length, `ids dos desenhos de ${id} não se repetem`, sids.join(','));
+    });
+    t(!IDX.find(x => x.a.id === 'bios-e-uefi').corpo.includes('Boot Other Device'), 'a pesquisa ignora o texto dentro dos desenhos');
+    history.replaceState(null, '', guarda || '#inicio'); rota();
+    return r;
+  }
+};
+}
+</script>
+
+</body></html>
