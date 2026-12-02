@@ -192,24 +192,24 @@ window.WIKI = {
 <p>Os valores da última coluna são aproximados e mudam de ano para ano.</p>
 
 <h2>A máquina virtual usa parte destas peças</h2>
-<p>A VM não tem peças suas. O VirtualBox dá-lhe parte das peças do PC. À VM do Windows 11 demos 2 processadores, 4 GB de RAM e 64 GB de disco. O disco da VM é só um ficheiro grande no disco do PC, com a extensão <code>.vdi</code>. Vê <a href="#vm-windows-11">Criar a VM do Windows 11</a>.</p>
+<p>A VM não tem peças suas. O VirtualBox dá-lhe uma parte dos núcleos do CPU, da RAM e do disco do PC. Quanto lhe dás depende do PC. Num PC com mais núcleos e mais RAM podes dar mais. O disco da VM é só um ficheiro grande no disco do PC, com a extensão <code>.vdi</code>. Vê <a href="#vm-windows-11">Criar a VM do Windows 11</a>.</p>
 <figure class="desenho partes">
   <div class="parte">
-    <p><b>CPU</b><span>8 núcleos</span></p>
+    <p><b>CPU</b></p>
     <div class="barra" style="--n:8"><i class="p-vm"></i><i class="p-vm"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <p class="quem"><span class="vm-t">2 para a VM</span><span>6 para o resto</span></p>
+    <p class="quem"><span class="vm-t">Núcleos para a VM</span><span>Ficam para o PC</span></p>
   </div>
   <div class="parte">
-    <p><b>RAM</b><span>16 GB</span></p>
+    <p><b>RAM</b></p>
     <div class="barra" style="--n:16"><i class="p-vm"></i><i class="p-vm"></i><i class="p-vm"></i><i class="p-vm"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <p class="quem"><span class="vm-t">4 GB para a VM</span><span>12 GB para o resto</span></p>
+    <p class="quem"><span class="vm-t">RAM para a VM</span><span>Fica para o PC</span></p>
   </div>
   <div class="parte">
-    <p><b>Disco</b><span>SSD de 512 GB</span></p>
+    <p><b>Disco</b></p>
     <div class="barra" style="--n:8"><i class="p-vm"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <p class="quem"><span class="vm-t">64 GB para a VM, no ficheiro .vdi</span><span>448 GB para o resto</span></p>
+    <p class="quem"><span class="vm-t">O ficheiro .vdi da VM</span><span>Fica para o PC</span></p>
   </div>
-  <figcaption>A VM do Windows 11 num PC com 8 núcleos, 16 GB de RAM e um SSD de 512 GB. O Windows do PC continua a precisar da parte dele, por isso nunca dês à VM mais de metade da RAM.</figcaption>
+  <figcaption>A VM fica com uma parte de cada peça e o Windows do PC fica com o resto. O tamanho de cada parte escolhes tu, conforme o PC. Nunca dês à VM mais de metade da RAM, porque o Windows do PC também precisa dela.</figcaption>
 </figure>`
     },
     {
@@ -274,8 +274,7 @@ window.WIKI = {
   <li><b>Os discos.</b> Só podes ligar tantos discos quantas as ligações que a motherboard tem.</li>
 </ul>
 <p>A motherboard traz também a <a href="#bios-e-uefi">BIOS ou UEFI</a>, que funciona como o menu de definições da placa.</p>
-<div class="nota">Nos portáteis é igual, mas tudo está mais apertado. Em muitos modelos a RAM vem soldada à placa e não se pode trocar nem aumentar.</div>
-<div class="aviso">Antes de abrir um PC, desliga-o da tomada e toca numa parte metálica da caixa para descarregar a eletricidade estática do teu corpo.</div>`
+<div class="nota">Nos portáteis é igual, mas tudo está mais apertado. Em muitos modelos a RAM vem soldada à placa e não se pode trocar nem aumentar.</div>`
     },
 
     /* ───────────────────────── Arranque ───────────────────────── */
@@ -405,8 +404,7 @@ window.WIKI = {
 
 <h2>O Arranque Seguro só deixa arrancar o que está assinado</h2>
 <p>Com o Arranque Seguro (Secure Boot) ligado, a UEFI só arranca carregadores de arranque com uma assinatura digital de confiança. Assim, um vírus escondido no arranque não consegue correr antes do Windows. O Windows 11 exige um PC que tenha Arranque Seguro, por isso a <a href="#vm-windows-11">VM</a> também o tem ligado.</p>
-<div class="seg"><b>Segurança.</b> Quem tem o PC à frente pode mudar a ordem de arranque e arrancar outro SO a partir de uma pen. Por isso, nas empresas e na escola, a BIOS/UEFI tem palavra-passe e o arranque por USB está bloqueado.</div>`,
-      pratica: [{ nome: 'Simulador de BIOS', url: 'simulador-bios/', texto: 'Um PC de 2004 com uma BIOS para navegar só com o teclado, e 14 missões.' }]
+<div class="seg"><b>Segurança.</b> Quem tem o PC à frente pode mudar a ordem de arranque e arrancar outro SO a partir de uma pen. Por isso, nas empresas e na escola, a BIOS/UEFI tem palavra-passe e o arranque por USB está bloqueado.</div>`
     },
 
     /* ───────────────────────── Máquinas virtuais ───────────────────────── */
@@ -421,7 +419,7 @@ window.WIKI = {
     <div class="camadas">
       <div class="c k-app"><b>Aplicações</b><span>O que instalares dentro da VM.</span></div>
       <div class="c k-so"><b>Windows 11</b><span>O convidado, um SO a sério.</span></div>
-      <div class="c k-hw"><b>Hardware a fingir</b><span>2 processadores, 4 GB de RAM, disco de 64 GB.</span></div>
+      <div class="c k-hw"><b>Hardware a fingir</b><span>Os processadores, a RAM e o disco que o VirtualBox lhe dá.</span></div>
     </div>
   </div>
   <div class="c k-app"><b>VirtualBox</b><span>O hipervisor. Cria o hardware a fingir.</span></div>
@@ -460,16 +458,32 @@ window.WIKI = {
     {
       id: 'vm-windows-11', cat: 'vm', semana: 1,
       titulo: 'Criar a VM do Windows 11',
-      resumo: 'Criar uma VM é parecido com montar um PC. Escolhes a RAM, os processadores e o disco, e pões lá o ISO do SO. O Windows 11 tem requisitos mínimos, e se faltar algum o instalador não continua.',
+      resumo: 'Criar uma VM é parecido com montar um PC. Escolhes quantos processadores, quanta RAM e quanto disco lhe dás, e pões lá o ISO do SO. Os valores dependem do PC e do SO que vais instalar.',
       html: `
-<h2>As definições da nossa VM</h2>
+<h2>Quanto CPU, RAM e disco dar à VM</h2>
+<p>Não há um valor certo para todas as VM. Depende de duas coisas.</p>
+<ul>
+  <li>Do SO que vais instalar. Cada SO tem um mínimo, e abaixo dele o instalador não continua ou o SO fica muito lento.</li>
+  <li>Do PC onde a VM corre. O Windows do PC continua a trabalhar enquanto a VM está ligada, e também precisa de CPU e de RAM.</li>
+</ul>
+<div class="tabela"><table>
+  <thead><tr><th>Peça</th><th>Quanto dar</th><th>Porquê</th></tr></thead>
+  <tbody>
+    <tr><td>Processadores</td><td>Entre o mínimo do SO e metade dos núcleos do PC</td><td>Com mais processadores a VM fica mais rápida, mas sobra menos CPU para o PC.</td></tr>
+    <tr><td>Memória (RAM)</td><td>Entre o mínimo do SO e metade da RAM do PC</td><td>Enquanto a VM está ligada, a RAM que lhe deste fica só para ela. O PC precisa do resto para o Windows dele e para o VirtualBox.</td></tr>
+    <tr><td>Disco</td><td>Pelo menos o mínimo do SO, num disco dinâmico</td><td>Num disco dinâmico, o ficheiro <code>.vdi</code> começa pequeno e cresce à medida que a VM o enche.</td></tr>
+  </tbody>
+</table></div>
+<p>Se deres demasiado à VM, ficam lentos os dois, a VM e o PC. No VirtualBox, as barras da memória e dos processadores têm uma parte verde, que é segura para esse PC. Fica dentro dela.</p>
+
+<h2>O que o Windows 11 exige</h2>
 <div class="tabela"><table>
   <thead><tr><th>Definição</th><th>Valor</th><th>Porquê</th></tr></thead>
   <tbody>
-    <tr><td>Tipo</td><td>Windows 11 (64-bit)</td><td>O VirtualBox propõe logo os valores certos.</td></tr>
-    <tr><td>Memória</td><td>4096 MB (4 GB)</td><td>É o mínimo do Windows 11. Não dês mais de metade da RAM do PC.</td></tr>
-    <tr><td>Processadores</td><td>2</td><td>É o mínimo. Nunca dês mais do que o PC tem.</td></tr>
-    <tr><td>Disco</td><td>64 GB, dinâmico</td><td>É o mínimo. Num disco dinâmico, o ficheiro começa pequeno e cresce à medida que a VM o enche.</td></tr>
+    <tr><td>Tipo</td><td>Windows 11 (64-bit)</td><td>O VirtualBox propõe logo valores que chegam para o Windows 11.</td></tr>
+    <tr><td>Memória</td><td>Pelo menos 4 GB (4096 MB)</td><td>É o mínimo. Com menos, o instalador não continua.</td></tr>
+    <tr><td>Processadores</td><td>Pelo menos 2</td><td>É o mínimo. Com menos, o instalador não continua.</td></tr>
+    <tr><td>Disco</td><td>Pelo menos 64 GB</td><td>É o mínimo. Com menos, o instalador não continua.</td></tr>
     <tr><td>EFI</td><td>Ligado, com Arranque Seguro</td><td>O Windows 11 exige <a href="#bios-e-uefi">UEFI</a> e Arranque Seguro (Secure Boot).</td></tr>
     <tr><td>TPM</td><td>Versão 2.0</td><td>O Windows 11 exige um chip TPM. O VirtualBox faz um a fingir.</td></tr>
     <tr><td>ISO</td><td>O ficheiro do Windows 11</td><td>Sem ISO não há nada para arrancar. Vê <a href="#ficheiros-iso">Ficheiros ISO</a>.</td></tr>
@@ -483,15 +497,15 @@ window.WIKI = {
   <li>Dá um nome à VM, por exemplo <code>SO-Windows</code>, e escolhe o ficheiro ISO do Windows 11.</li>
   <li>Confirma que o tipo é Windows 11 (64-bit).</li>
   <li>Desmarca «Proceed with Unattended Installation», a instalação autónoma. Assim vês o instalador a sério, passo a passo.</li>
-  <li>Confirma a memória (4096 MB), os processadores (2) e que o EFI está ligado.</li>
-  <li>Cria um disco novo de 64 GB e termina.</li>
+  <li>Escolhe a memória e os processadores segundo as regras de cima, e confirma que o EFI está ligado.</li>
+  <li>Cria um disco novo dinâmico, com pelo menos 64 GB, e termina.</li>
   <li>Carrega em <b>Start</b>. Quando aparecer «Press any key to boot from CD or DVD», carrega logo numa tecla.</li>
   <li>Segue o instalador do Windows. Quando pedir a chave de produto, diz que não tens.</li>
 </ol>
 <div class="nota">No VirtualBox 7.0 e 7.1 era ao contrário, e marcavas «Skip Unattended Installation».</div>
 
 <h2>Se o instalador disser que o PC não cumpre os requisitos</h2>
-<p>Falta um requisito. Desliga a VM, abre as definições dela (<b>Settings</b>), vai a <b>System</b> e confirma que tem 4096 MB de memória, 2 processadores, EFI, Arranque Seguro e TPM 2.0. Depois liga-a outra vez.</p>
+<p>Falta um requisito. Desliga a VM, abre as definições dela (<b>Settings</b>), vai a <b>System</b> e confirma que tem pelo menos 4096 MB de memória e 2 processadores, e que tem EFI, Arranque Seguro e TPM 2.0. Depois liga-a outra vez.</p>
 
 <h2>Truques do VirtualBox</h2>
 <ul>
@@ -665,6 +679,7 @@ window.WIKI = {
     { termo: 'Firmware', def: 'Programa gravado num chip de uma peça. A BIOS e a UEFI são o firmware da motherboard.', artigo: 'bios-e-uefi' },
     { termo: 'Guest Additions', def: 'Extras do VirtualBox que se instalam dentro da VM. Com eles, o ecrã ajusta-se à janela e passa a haver copiar e colar e pastas partilhadas.', artigo: 'vm-windows-11' },
     { termo: 'HDD', def: 'Hard Disk Drive, o disco rígido. Tem pratos magnéticos a girar. É grande e barato, mas lento.', artigo: 'cpu-ram-disco' },
+    { termo: 'Hardware', def: 'As peças do computador, as que se podem tocar. O CPU, a RAM, o disco, a motherboard, o teclado e o ecrã são hardware.', artigo: 'cpu-ram-disco' },
     { termo: 'Hipervisor', en: 'Hypervisor', def: 'Programa que cria e gere máquinas virtuais. O VirtualBox é um hipervisor.', artigo: 'maquinas-virtuais' },
     { termo: 'Instalação autónoma', en: 'Unattended installation', def: 'O VirtualBox instala o SO sozinho, sem perguntas. Nas aulas desligamos esta opção para ver o instalador.', artigo: 'vm-windows-11' },
     { termo: 'ISO', def: 'Ficheiro com um disco de instalação inteiro lá dentro, como um DVD num só ficheiro. O nome vem da norma ISO 9660, que é a dos CD.', artigo: 'ficheiros-iso' },
@@ -677,6 +692,7 @@ window.WIKI = {
     { termo: 'RAM', def: 'Random Access Memory, a memória de trabalho. Guarda o que está a ser usado agora e fica vazia quando o PC desliga.', artigo: 'cpu-ram-disco' },
     { termo: 'Rufus', def: 'Programa para Windows que grava um ISO numa pen USB.', artigo: 'pen-usb-arranque' },
     { termo: 'Sistema operativo (SO)', en: 'Operating system (OS)', def: 'O programa que gere o hardware e o reparte pelas aplicações, como o Windows, o Linux ou o Android.', artigo: 'o-que-e-um-so' },
+    { termo: 'Software', def: 'Os programas do computador, que não se podem tocar. O SO e as aplicações são software, e dizem ao hardware o que fazer.', artigo: 'o-que-e-um-so' },
     { termo: 'SSD', def: 'Solid State Drive. Disco feito de chips de memória, sem peças a mexer. É muito mais rápido do que um HDD.', artigo: 'cpu-ram-disco' },
     { termo: 'TPM', def: 'Trusted Platform Module. Chip de segurança que guarda chaves. O Windows 11 exige a versão 2.0.', artigo: 'vm-windows-11' },
     { termo: 'UEFI', def: 'Unified Extensible Firmware Interface. O firmware moderno da motherboard, que substituiu a BIOS. Pode ter rato e tem Arranque Seguro.', artigo: 'bios-e-uefi' },
